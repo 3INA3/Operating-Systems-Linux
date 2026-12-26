@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)file:///Users/sh/Downloads/linux-os-workshop111.html -->
+<html lang="fa" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جزوه کارگاه سیستم‌عامل | آکادمی ساجینو 168</title>
+<style>
+  /* سیستم فونت آفلاین و مدرن با پشتیبانی عالی از فارسی و انگلیسی */
+  :root {
+    --bg-main: #f4f7fb;
+    --bg-card: #ffffff;
+    --bg-sidebar: #0f172a;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --primary: #0ea5e9;
+    --primary-dark: #0284c7;
+    --secondary: #10b981;
+    --accent: #f59e0b;
+    --danger: #ef4444;
+    --purple: #8b5cf6;
+    --term-bg: #111827;
+    --term-header: #1f2937;
+    --term-text: #f3f4f6;
+    --term-green: #34d399;
+    --term-blue: #60a5fa;
+    --term-yellow: #fbbf24;
+    --term-pink: #f472b6;
+    --border-color: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    --radius: 16px;
+    --sidebar-width: 300px;
+  }
+
+  [data-theme="dark"] {
+    --bg-main: #0b1120;
+    --bg-card: #1e293b;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border-color: #334155;
+    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: "Vazirmatn", "IRANSans", "Segoe UI", Tahoma, Arial, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.85;
+    display: flex;
+    min-height: 100vh;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  /* نوار پیشرفت مطالعه */
+  #progress-bar-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: rgba(14, 165, 233, 0.15);
+    z-index: 1001;
+  }
+  #progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    transition: width 0.15s ease-out;
+  }
+
+  /* منوی کناری (Sidebar) */
+  .sidebar {
+    width: var(--sidebar-width);
+    background: var(--bg-sidebar);
+    color: #e2e8f0;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    z-index: 999;
+    padding: 24px 16px;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    margin-bottom: 18px;
+  }
+  .sidebar-brand .logo-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: white;
+    font-weight: bold;
+    flex-shrink: 0;
+  }
+  .sidebar-brand h2 {
+    font-size: 1.05rem;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .sidebar-brand span {
+    font-size: 0.78rem;
+    color: #94a3b8;
+  }
+
+  .search-box {
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 10px 14px 10px 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+    font-size: 0.9rem;
+    font-family: inherit;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .search-box input:focus {
+    border-color: var(--primary);
+    background: rgba(255,255,255,0.14);
+  }
+  .search-box::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+    opacity: 0.7;
+  }
+
+  .nav-list {
+    list-style: none;
+  }
+  .nav-list li {
+    margin-bottom: 4px;
+  }
+  .nav-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    color: #cbd5e1;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+  }
+  .nav-list a:hover, .nav-list a.active {
+    background: rgba(14, 165, 233, 0.2);
+    color: #38bdf8;
+    font-weight: 600;
+  }
+  .time-badge {
+    font-size: 0.72rem;
+    background: rgba(255,255,255,0.1);
+    color: #fbbf24;
+    padding: 2px 7px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .sidebar-controls {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    gap: 8px;
+  }
+  .btn-ctrl {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.82rem;
+    transition: background 0.2s;
+  }
+  .btn-ctrl:hover {
+    background: var(--primary);
+  }
+
+  /* دکمه موبایل */
+  .mobile-toggle {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 1002;
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    font-size: 22px;
+    box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+    cursor: pointer;
+  }
+
+  /* محتوای اصلی */
+  .main-content {
+    margin-right: var(--sidebar-width);
+    flex: 1;
+    padding: 36px 40px 80px;
+    max-width: 1120px;
+    width: 100%;
+  }
+
+  /* هدر قهرمان (Hero) */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #0284c7 100%);
+    color: #ffffff;
+    padding: 40px;
+    border-radius: 24px;
+    margin-bottom: 36px;
+    box-shadow: 0 20px 40px rgba(2, 132, 199, 0.25);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "$ uname -a && echo 'Welcome to Linux!'";
+    position: absolute;
+    bottom: 14px;
+    left: 24px;
+    font-family: "Courier New", monospace;
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.2);
+    direction: ltr;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(16, 185, 129, 0.25);
+    color: #6ee7b7;
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    border: 1px solid rgba(110, 231, 183, 0.3);
+  }
+  .hero h1 {
+    font-size: 2.1rem;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .hero p {
+    font-size: 1.05rem;
+    color: #e0f2fe;
+    max-width: 760px;
+    margin-bottom: 24px;
+  }
+  .hero-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(6px);
+    padding: 8px 16px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* کارت‌های فصل */
+  .chapter-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    padding: 32px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    scroll-margin-top: 24px;
+    transition: transform 0.2s;
+  }
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+    border-bottom: 2px solid var(--border-color);
+  }
+  .chapter-title-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .chapter-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--primary), var(--purple));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .chapter-header h2 {
+    font-size: 1.45rem;
+    color: var(--text-main);
+  }
+  .chapter-time {
+    background: rgba(245, 158, 11, 0.14);
+    color: #d97706;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  [data-theme="dark"] .chapter-time {
+    color: #fbbf24;
+  }
+
+  h3 {
+    font-size: 1.18rem;
+    color: var(--primary-dark);
+    margin: 24px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  [data-theme="dark"] h3 {
+    color: #38bdf8;
+  }
+
+  h4 {
+    font-size: 1.02rem;
+    margin: 16px 0 8px;
+    color: var(--text-main);
+  }
+
+  p {
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+
+  ul, ol {
+    margin: 10px 24px 16px 0;
+  }
+  li {
+    margin-bottom: 6px;
+  }
+
+  /* ترمینال واقعی لینوکس */
+  .terminal {
+    background: var(--term-bg);
+    border-radius: 14px;
+    margin: 16px 0 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.22);
+    direction: ltr;
+    text-align: left;
+    font-family: "Fira Code", "JetBrains Mono", "Consolas", "Courier New", monospace;
+  }
+  .terminal-header {
+    background: var(--term-header);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .terminal-dots {
+    display: flex;
+    gap: 7px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+  .dot.red { background: #ef4444; }
+  .dot.yellow { background: #f59e0b; }
+  .dot.green { background: #10b981; }
+  .terminal-title {
+    font-size: 0.78rem;
+    color: #9ca3af;
+  }
+  .copy-btn {
+    background: rgba(255,255,255,0.1);
+    color: #e5e7eb;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    cursor: pointer;
+    font-family: Tahoma, sans-serif;
+    transition: all 0.2s;
+  }
+  .copy-btn:hover {
+    background: var(--primary);
+    color: #fff;
+  }
+  .terminal-body {
+    padding: 16px 20px;
+    color: var(--term-text);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+  .t-prompt { color: var(--term-green); font-weight: bold; }
+  .t-root { color: #f87171; font-weight: bold; }
+  .t-cmd { color: var(--term-blue); font-weight: bold; }
+  .t-opt { color: var(--term-yellow); }
+  .t-str { color: #a7f3d0; }
+  .t-out { color: #cbd5e1; }
+  .t-comment { color: #64748b; font-style: italic; }
+
+  /* کد اینلاین */
+  code {
+    background: rgba(14, 165, 233, 0.12);
+    color: #0369a1;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-family: "Consolas", "Courier New", monospace;
+    direction: ltr;
+    display: inline-block;
+    font-size: 0.9em;
+    font-weight: 600;
+  }
+  [data-theme="dark"] code {
+    color: #7dd3fc;
+    background: rgba(56, 189, 248, 0.18);
+  }
+
+  /* جداول حرفه‌ای */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 16px 0 22px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+  thead {
+    background: linear-gradient(90deg, #0f172a, #1e293b);
+    color: #fff;
+  }
+  th, td {
+    padding: 12px 14px;
+    text-align: right;
+    border-bottom: 1px solid var(--border-color);
+  }
+  tbody tr:nth-child(even) {
+    background: rgba(14, 165, 233, 0.03);
+  }
+  tbody tr:hover {
+    background: rgba(14, 165, 233, 0.08);
+  }
+
+  /* جعبه‌های نکته، هشدار و امتحانی */
+  .callout {
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin: 18px 0;
+    border-right: 5px solid;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout-icon {
+    font-size: 1.35rem;
+    flex-shrink: 0;
+  }
+  .callout.tip {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: var(--secondary);
+  }
+  .callout.exam {
+    background: rgba(245, 158, 11, 0.12);
+    border-color: var(--accent);
+  }
+  .callout.warn {
+    background: rgba(239, 68, 68, 0.1);
+    border-color: var(--danger);
+  }
+  .callout.summary {
+    background: rgba(139, 92, 246, 0.1);
+    border-color: var(--purple);
+  }
+
+  /* شبکه‌ی کارت‌های توزیع و دایرکتوری */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .mini-card {
+    background: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .mini-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.06);
+  }
+  .mini-card h4 {
+    margin-top: 0;
+    color: var(--primary-dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  [data-theme="dark"] .mini-card h4 {
+    color: #38bdf8;
+  }
+
+  /* درخت فایل سیستم لینوکس */
+  .tree-box {
+    background: var(--term-bg);
+    color: #e2e8f0;
+    padding: 20px 24px;
+    border-radius: 14px;
+    direction: ltr;
+    text-align: left;
+    font-family: "Courier New", monospace;
+    line-height: 1.8;
+    overflow-x: auto;
+    margin: 16px 0;
+  }
+  .tree-dir { color: #38bdf8; font-weight: bold; }
+  .tree-desc { color: #94a3b8; font-family: Tahoma, sans-serif; font-size: 0.85rem; }
+
+  /* دکمه‌های نمایش پاسخ تمرین */
+  .answer-toggle {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-top: 8px;
+    transition: opacity 0.2s;
+  }
+  .answer-toggle:hover {
+    opacity: 0.9;
+  }
+  .answer-box {
+    display: none;
+    margin-top: 12px;
+    padding: 14px 18px;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px dashed var(--secondary);
+    border-radius: 10px;
+  }
+  .answer-box.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ماشین حساب تعاملی chmod */
+  .chmod-calc {
+    background: var(--bg-main);
+    border: 2px solid var(--border-color);
+    border-radius: 14px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .chmod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .chmod-group {
+    background: var(--bg-card);
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+  }
+  .chmod-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+  .chmod-result {
+    background: var(--term-bg);
+    color: var(--term-green);
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-family: "Courier New", monospace;
+    direction: ltr;
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: bold;
+  }
+
+  /* آزمون نهایی */
+  .quiz-item {
+    background: var(--bg-main);
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-color);
+  }
+  .quiz-options label {
+    display: block;
+    padding: 8px 12px;
+    margin: 6px 0;
+    border-radius: 8px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .quiz-options label:hover {
+    border-color: var(--primary);
+  }
+  .quiz-feedback {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  /* مرجع سریع */
+  .ref-filter {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+    outline: none;
+  }
+  .ref-filter:focus {
+    border-color: var(--primary);
+  }
+
+  @media (max-width: 960px) {
+    .sidebar {
+      transform: translateX(100%);
+    }
+    .sidebar.open {
+      transform: translateX(0);
+    }
+    .main-content {
+      margin-right: 0;
+      padding: 20px 16px 80px;
+    }
+    .mobile-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero {
+      padding: 28px 22px;
+    }
+    .hero h1 {
+      font-size: 1.55rem;
+    }
+  }
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap');
+:root{--bg-main:#e9eef5;--bg-card:#fff;--text-main:#14213d;--text-muted:#526079;--primary:#2446d8;--primary-dark:#1a34a8;--secondary:#08766b;--border-color:#c9d3e3;--bg-sidebar:#14213d;--term-bg:#300a24;--term-header:#451536;--mark:#ffe566;--shadow:none;--radius:6px}
+[data-theme="dark"]{--bg-main:#0f1626;--bg-card:#17213a;--text-main:#e8edf7;--text-muted:#a7b3cc;--primary:#8ea4ff;--primary-dark:#b4c2ff;--secondary:#4fd1c0;--border-color:#2d3b5c}
+html,body,button,input{font-family:Vazirmatn,Tahoma,sans-serif}
+body{background-image:linear-gradient(var(--border-color) 1px,transparent 1px),linear-gradient(90deg,var(--border-color) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+.main-content{min-width:0}
+.hero{background:var(--bg-card)!important;color:var(--text-main)!important;border:0!important;border-right:10px solid var(--primary)!important;border-radius:0!important;box-shadow:none!important}
+.hero *{color:inherit!important;-webkit-text-fill-color:currentColor}.hero h1{font-weight:900;line-height:1.5}.hero-tag,.stat-pill{background:none!important;border:0!important;padding-inline:0!important}
+.chapter-card{border:1px solid var(--border-color);border-top:4px solid var(--text-main);box-shadow:none!important;transform:none!important}
+.chapter-num{background:none!important;color:var(--primary)!important;font-size:4rem;font-weight:900;box-shadow:none!important;width:auto!important}
+h3{width:fit-content;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--mark) 60%,transparent) 62%)}
+.callout-icon{display:none}
+.plain{border:2px dashed var(--primary);padding:12px 18px;margin:18px 0;border-radius:6px}.plain b{color:var(--primary)}
+.lab{background:#300a24;color:#f5eaf2;border-radius:12px;margin:28px 0;padding:0 16px 14px;box-shadow:10px 10px 0 var(--primary)}
+.lab-bar{padding:12px 0;border-bottom:1px solid #71415f;font-weight:700}
+#out{font-family:monospace;white-space:pre-wrap;height:190px;overflow:auto;padding:10px 0;text-align:left}
+.lab form{display:flex;gap:8px;font-family:monospace;color:#8ae234}.lab input{flex:1;min-width:0;background:none;border:0;border-bottom:1px solid #8ae234;color:#fff;font:16px monospace}
+.chips,.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips button,.btns button{padding:5px 12px;border:1px solid currentColor;background:none;color:inherit;border-radius:4px;cursor:pointer}
+.pipe{margin-top:24px}.nums{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:12px 0;font-family:monospace;text-align:center}
+.nums span{grid-column:span 2;border:1px solid var(--primary);padding:6px 0;transition:opacity .5s,transform .5s,background .5s}
+.nums .off{opacity:.15;transform:scale(.8)}.nums .on{background:var(--mark);color:#14213d}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{.sidebar,.lab,.btns,.mobile-toggle{display:none!important}body{display:block;background:#fff}.main-content{margin:0!important}.answer-box{display:block!important}}
+</style><style>
+.chapter-header{cursor:pointer;user-select:none}
+.chapter-header::after{content:"";width:11px;height:11px;margin-inline-start:12px;flex:none;border:solid var(--primary);border-width:0 3px 3px 0;rotate:45deg;transition:rotate .3s}
+.shut .chapter-header::after{rotate:-45deg}.shut>:not(.chapter-header){display:none!important}.shut .chapter-header{margin-bottom:0;border-bottom:0;padding-bottom:0}
+.sidebar{position:fixed!important;inset:0 0 0 auto!important;width:min(320px,86vw)!important;transform:translateX(105%)!important;transition:transform .35s;z-index:50;overflow:auto}
+.sidebar.open{transform:none!important;box-shadow:-20px 0 60px #0006}.mobile-toggle{display:block!important;z-index:60}
+.main-content{margin:0 auto!important;width:100%;max-width:980px}
+.ln,td code{cursor:pointer;border-radius:4px}.ln{display:inline-block;min-width:60%;padding:0 4px}
+.ln:hover,.ln.sel{background:#ffffff1f;box-shadow:inset 3px 0 #ffe566}td code:hover{outline:2px solid var(--primary)}
+#ex{position:fixed;left:50%;bottom:16px;translate:-50% 0;width:min(620px,94vw);max-height:65vh;overflow:auto;z-index:80;background:var(--bg-card);color:var(--text-main);border:2px solid var(--primary);border-radius:14px;padding:16px;box-shadow:0 18px 60px #0007}
+#ex[hidden]{display:none}#ex pre{direction:ltr;text-align:left;white-space:pre-wrap;background:#300a24;color:#fff;padding:10px;border-radius:8px;margin:8px 0}
+#ex dl div{display:flex;gap:12px;padding:8px 0;border-top:1px solid var(--border-color)}#ex dt{direction:ltr;font:700 14px monospace;color:var(--primary);min-width:84px;overflow-wrap:anywhere}
+#ex button{float:left;background:none;border:0;color:inherit;font-size:22px;cursor:pointer}
+@media print{.shut>*{display:revert!important}#ex{display:none}}
+</style><style>.own{text-align:left;background:var(--bg-card);border-top:6px solid var(--primary);padding:24px;margin-top:32px;overflow-wrap:anywhere}.own a{color:var(--primary)}.answer-box code{white-space:pre-wrap}</style><style>body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.09;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27360%27%20height%3D%27260%27%3E%3Ctext%20x%3D%27180%27%20y%3D%27130%27%20transform%3D%27rotate%28-28%20180%20130%29%27%20text-anchor%3D%27middle%27%20font-family%3D%27sans-serif%27%20font-size%3D%2717%27%20font-weight%3D%27700%27%20fill%3D%27%236b7a99%27%3ESina%20Shojaeian%20%C2%B7%20SAJINO%20168%3C/text%3E%3C/svg%3E")}@media print{body::after{-webkit-print-color-adjust:exact;print-color-adjust:exact}}.pub{font-weight:700;color:var(--primary);margin:14px 0 0}</style></head>
+<body>
+
+<div id="progress-bar-container"><div id="progress-bar" style="width: 100%;"></div></div>
+
+<button class="mobile-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')" title="منوی مطالب">☰</button>
+
+<!-- سایدبار -->
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="logo-icon">&gt;_</div>
+    <div>
+      <h2>کارگاه سیستم‌عامل</h2>
+      <span>مرور کامل لینوکس • ۲ ساعت</span>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="globalSearch" placeholder="جست‌وجو در کل جزوه..." oninput="searchChapters()">
+  </div>
+
+  <ul class="nav-list" id="navList">
+    
+    <li><a href="file:///Users/sh/Downloads/linux-os-workshop111.html#ch1">۱. مفاهیم پایه، اجزا و توزیع‌ها <span class="time-badge">۱۵ دقیقه</span></a></li>
+    <li><a href="file:///Users/sh/Downloads/linux-os-workshop111.html#ch2">۲. ترمینال، root و کنترل سیستم <span class="time-badge">۱۰ دقیقه</span></a></li>
+    <li><a href="file:///Users/sh/Downloads/linux-os-workshop111.html#ch3">۳. اطلاعات سیستم و حافظه Swap <span class="time-badge">۱۰ دقیقه</span></a></li>
+    <li><a href="file:///Users/sh/Downloads/linux-os-workshop111.html#ch4">۴. ساختار فایل‌ها و دایرکتوری‌ها <span class="time-badge">۱۲ دقیقه</span></a></li>
+    <li><a href="file:///Users/sh/Downloads/linux-os-workshop111.html#ch5">۵. مدیریت فایل و پوشه + Globbing <span class="time-badge">۲۵ دقیقه</span></a></li>
+    <li><a href="file:///Users/sh/Downloads/linux-os-workshop111.html#ch6">۶. جست‌وجو، پردازش متن و Piping <span class="time-badge">۲۰ دقیقه</span></a></li>
+    <li><a href="file:///Users/sh/Downloads/linux-os-workshop111.html#ch7">۷. مستندسازی، تاریخچه و متغیرها <span class="time-badge">۱۰ دقیقه</span></a></li>
+    <li><a href="file:///Users/sh/Downloads/linux-os-workshop111.html#ch8">۸. مجوزها (chmod) و حساب‌ها <span class="time-badge">۱۸ دقیقه</span></a></li>
+    <li><a href="file:///Users/sh/Downloads/linux-os-workshop111.html#ch9">آزمون نهایی خودارزیابی <span class="time-badge">مرور</span></a></li>
+    <li><a href="file:///Users/sh/Downloads/linux-os-workshop111.html#ch10">مرجع سریع تمام دستورات <span class="time-badge">Cheat Sheet</span></a></li>
+  <li><a href="file:///Users/sh/Downloads/linux-os-workshop111.html#exam">نمونه سؤال امتحان</a></li>
+</ul>
+
+  <div class="sidebar-controls">
+    <button class="btn-ctrl" onclick="toggleTheme()">/☀تغییر تم</button>
+    <button class="btn-ctrl" onclick="window.print()">چاپ</button>
+  </div>
+</aside>
+
+<!-- محتوای اصلی -->
+<main class="main-content">
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <span class="hero-tag">آکادمی ساجینو 168 | جزوه مستقل و کامل</span>
+    <h1>کارگاه سیستم‌عامل (لینوکس مقدماتی تا کاربردی)</h1>
+    
+      <div class="stat-pill">۸ فصل کامل + آزمون</div>
+      <div class="stat-pill">بیش از ۴۰ دستور لینوکس</div>
+      <div class="stat-pill">ابزار تعاملی chmod</div>
+    
+  <p class="pub">منتشرشده از آکادمی ساجینو 168 <bdi dir="ltr">(SAJINO Academy)</bdi></p></header>
+<div class="lab"><div class="lab-bar"><span>ترمینال تمرینی: همین‌جا امتحان کن</span></div>
+<div id="out" dir="ltr">Type help, or tap a command below.</div>
+<form dir="ltr" onsubmit="run(cmd.value);cmd.value='';return false"><label id="pr" for="cmd">~$</label><input id="cmd" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false"></form>
+<div class="chips" dir="ltr"><button>pwd</button><button>ls</button><button>mkdir uni</button><button>cd uni</button><button>touch a.txt</button><button>cd ..</button><button>rm -r uni</button><button>clear</button></div><p id="why">هر دستوری بزنی، معنی‌اش اینجا به فارسی می‌آید.</p></div>
+
+  <!-- نقشه راه -->
+  
+
+  <!-- فصل ۱ -->
+  <section class="chapter-card" id="ch1">
+    <div class="chapter-header" tabindex="0">
+      <div class="chapter-title-group">
+        <div class="chapter-num">۱</div>
+        <h2>مفاهیم پایه، اجزا و توزیع‌های لینوکس</h2>
+      </div>
+      <span class="chapter-time">۱۵ دقیقه</span>
+    </div>
+
+
+    <h3>تعریف و معیارهای انتخاب سیستم‌عامل</h3>
+    <p>سیستم‌عامل یکی از مهم‌ترین نرم‌افزارهای سیستمی است که به محض شروع به کار رایانه اجرا می‌شود و مدیریت و کنترل سخت‌افزار و اجرای برنامه‌ها را بر عهده می‌گیرد. مهم‌ترین هدف آن، راحت و آسان کردن استفاده از رایانه برای کاربران است.</p>
+    <ul>
+      <li>کاربرپسند بودن</li>
+      <li>پشتیبانی شدن توسط شرکت سازنده</li>
+      <li>قابلیت تغییر یا سفارشی بودن</li>
+      <li>پشتیبانی از اکثر سخت‌افزارهای موجود</li>
+      <li>پشتیبانی از برنامه‌های تجاری (مانند Photoshop و AutoCAD)</li>
+      <li>قیمت و امنیت</li>
+    </ul>
+
+    <h3>انواع سیستم‌عامل‌ها</h3>
+    <div class="grid-3">
+      <div class="mini-card">
+        <h4>ویندوز (Windows)</h4>
+        <p>متداول‌ترین سیستم‌عامل ارائه‌شده توسط مایکروسافت با رابط گرافیکی (GUI) و نسخه‌های جداگانه برای کاربران معمولی و سرویس‌دهندگان (سرور).</p>
+      </div>
+      <div class="mini-card">
+        <h4>Mac OS X</h4>
+        <p>ارائه‌شده توسط اپل برای کامپیوترهای مکینتاش؛ از لحاظ ظاهری و رابط گرافیکی شباهت زیادی به ویندوز دارد.</p>
+      </div>
+      <div class="mini-card">
+        <h4>لینوکس و مبتنی بر یونیکس</h4>
+        <p>عموماً در ایستگاه‌های شبکه‌ای و سرورها (مثل سرور پست الکترونیک) استفاده می‌شود و برای استفاده کامل به دانش و مهارت خاصی نیاز دارد.</p>
+      </div>
+    </div>
+
+    <h3>ویژگی‌های اصلی لینوکس</h3>
+    <ul>
+      <li><strong>متن‌باز (Open Source):</strong> آزاد و قابل دسترسی بودن سورس‌کد؛ امکان دریافت، تغییر و ساخت سیستم‌عامل جدید بر پایه آن.</li>
+      <li><strong>قابل حمل (Portable):</strong> قابلیت اجرای لینوکس و برنامه‌های آن روی هر نوع سخت‌افزار.</li>
+      <li><strong>امن (Secure):</strong> استفاده از الگوریتم‌های اصالت‌سنجی مثل حفاظت از پسورد، کنترل دسترسی‌های مختلف روی فایل‌ها و داده‌های رمزنگاری‌شده.</li>
+    </ul>
+    <div class="callout exam">
+      <div class="callout-icon"></div>
+      <div><strong>نکته امتحانی مهم:</strong> متن‌باز (Open Source) بودن به معنای <em>رایگان بودن</em> نیست! برخی توزیع‌های تجاری مثل <strong>Red Hat Enterprise Linux (RHEL)</strong> متن‌باز هستند اما برای شرکت‌ها پولی ارائه می‌شوند.</div>
+    </div>
+
+    <h3>چرا توزیع‌های مختلف (Linux Distro) وجود دارند؟</h3>
+    <p>برخلاف ویندوز و مک که منبع‌بسته (Closed Source) هستند و تماماً توسط یک شرکت توسعه داده می‌شوند، گنو/لینوکس یک پلتفرم <strong>انبوه‌سپاری توزیع‌شده (Distributed Crowdsourced)</strong> است که هزاران نفر در آن مشارکت دارند. وظیفه توسعه هسته لینوکس (Linux Kernel) بر عهده بنیاد لینوکس (Linux Foundation) است.</p>
+
+    <h3>۴ جزء اصلی یک توزیع لینوکس</h3>
+    <div class="grid-2">
+      <div class="mini-card">
+        <h4>1هسته لینوکس (Linux Kernel)</h4>
+        <p>قلب سیستم‌عامل و حیاتی‌ترین بخش آن که اولین بار توسط <strong>Linus Torvalds</strong> طراحی شد.</p>
+      </div>
+      <div class="mini-card">
+        <h4>2ابزارهای گنو (GNU Utilities)</h4>
+        <p>ابزارهای مورد نیاز برای کار با فایل، ویرایش متن و مدیریت سیستم که امروزه در پکیج <code>Coreutils</code> ارائه می‌شوند. (مانند مداد و پاک‌کن برای دفترچه یادداشت!)</p>
+      </div>
+      <div class="mini-card">
+        <h4>3پوسته (Shell) و سرور نمایش (Display Server)</h4>
+        <p><strong>Shell (مثل Bash):</strong> واسطی برای به کارگیری ابزارهای GNU (مثل دست هنگام کار با دفترچه).<br><strong>Display Server:</strong> واسط دریافت ورودی (کیبورد/ماوس) و نمایش خروجی برنامه‌هایی مثل Firefox و LibreOffice.</p>
+      </div>
+      <div class="mini-card">
+        <h4>4رابط گرافیکی کاربری (GUI)</h4>
+        <p>تعامل گرافیکی با کاربر به جای رابط خط فرمان (CLI). محیط CLI بیشتر در سرورها و توسط متخصصان استفاده می‌شود.</p>
+      </div>
+    </div>
+
+    <h3>معرفی توزیع‌های مطرح لینوکس</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>توزیع</th><th>پایه / ویژگی کلیدی</th><th>میزکار / نکات مهم</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Linux Mint</strong></td><td>برگرفته از Ubuntu؛ استفاده از مخازن اوبونتو، دارای کدک‌ها و پشتیبانی LTS</td><td>میزکار Cinnamon</td></tr>
+          <tr><td><strong>Debian</strong></td><td>ساخته‌شده توسط ایان مورداک؛ رایگان، بسیار پایدار و امن با بیش از ۴۳۰۰۰ پکیج</td><td>مدیر بسته <code tabindex="0">apt-get</code></td></tr>
+          <tr><td><strong>Ubuntu</strong></td><td>بر پایه Debian؛ بسیار کاربرپسند و دارای مخازن و نرم‌افزارهای پیش‌فرض</td><td>میزکار امروزی GNOME (در جزوه: Unity)؛ مشتقات: Edubuntu, Ubuntu GNOME, Kubuntu, Ubuntu Kylin, Lubuntu (LXDE), Mythbuntu, Ubuntu Studio, Xubuntu (XFCE), Ubuntu MATE</td></tr>
+          <tr><td><strong>openSUSE / SUSE</strong></td><td>انتخاب ادمین‌ها و توسعه‌دهندگان؛ نسخه تجاری آن SLE نام دارد</td><td>پایدار و ساده</td></tr>
+          <tr><td><strong>RHEL (Red Hat)</strong></td><td>نخستین نسخه ۲۰۰۲، ادامهٔ Red Hat Linux (در جزوهٔ کلاس: ۱۹۹۳)؛ تجاری، پایدار و مناسب مراکز داده و مجازی‌سازی</td><td>سرورمحور</td></tr>
+          <tr><td><strong>Fedora</strong></td><td>توزیع رایگان و پیشرو که RHEL از دل آن ساخته می‌شود؛ تمرکز بر نرم‌افزارهای آزاد (بدون نرم‌افزار اختصاصی)</td><td>سه نسخه: Workstation, Server, Cloud</td></tr>
+          <tr><td><strong>Manjaro</strong></td><td>بر پایه Arch Linux؛ کاربرپسند با دسترسی به مخازن Arch User</td><td>میزکار Xfce یا KDE Plasma، مدیر بسته <code tabindex="0">Pacman</code></td></tr>
+          <tr><td><strong>Mageia</strong></td><td>انشعابی از Mandriva Linux (ایجاد در ۲۰۱۱)</td><td>میزکار اصلی KDE (و GNOME)</td></tr>
+          <tr><td><strong>CentOS</strong></td><td>مبتنی بر RHEL؛ CentOS Linux کلاسیک متوقف شده و امروز CentOS Stream منتشر می‌شود</td><td>محبوب در کنار Debian برای سرور</td></tr>
+          <tr><td><strong>Arch Linux</strong></td><td>سفارشی‌سازی‌شده؛ سبک و ساده بدون میزکار پیش‌فرض (نصب دستی همه‌چیز)</td><td>کنترل کامل کاربر</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    
+  </section>
+
+  <!-- فصل ۲ -->
+  <section class="chapter-card shut" id="ch2">
+    <div class="chapter-header" tabindex="0">
+      <div class="chapter-title-group">
+        <div class="chapter-num">۲</div>
+        <h2>ورود به ترمینال، کاربر root و کنترل سیستم</h2>
+      </div>
+      <span class="chapter-time">۱۰ دقیقه</span>
+    </div>
+
+
+    <p>برای یادگیری اوبونتو هم می‌توان آن را روی سیستم نصب کرد (DVD bootable) و هم از ماشین مجازی مثل <strong>VMware</strong> استفاده کرد (روش پیشنهادی برای کارگاه).</p>
+
+    <h3>ورود به محیط ترمینال (CLI)</h3>
+    <ul>
+      <li>در سرورها (بدون GUI) مستقیماً وارد محیط CLI می‌شوید.</li>
+      <li>در اوبونتو با کلید میانبر <code>Ctrl+Alt+T</code> ترمینال باز می‌شود (یا با جست‌وجوی terminal در منو).</li>
+<li>کنسول متنی: <code>Ctrl+Alt+F3</code> (تا F6). بازگشت به گرافیک معمولاً F1، F2 یا F7 است. <em>جزوهٔ کلاس F7 را برای رفتن به خط فرمان نوشته؛ سر امتحان حواست باشد.</em></li>
+    </ul>
+
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="terminal-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <span class="terminal-title">تشریح خط فرمان (Prompt)</span>
+        <button class="copy-btn" onclick="copyCode(this)">کپی</button>
+      </div>
+      <div class="terminal-body" style="white-space: pre-wrap;"><span class="ln" tabindex="0"><span class="t-prompt">aidin@ubuntu:~$</span></span><br><span class="ln" tabindex="0"><span class="t-comment"># aidin  = نام کاربری (username)</span></span><br><span class="ln" tabindex="0"><span class="t-comment"># ubuntu = نام کامپیوتر (hostname)</span></span><br><span class="ln" tabindex="0"><span class="t-comment"># ~      = مسیر جاری (دایرکتوری خانه کاربر)</span></span><br><span class="ln" tabindex="0"><span class="t-comment"># $      = کاربر عادی (بدون دسترسی root)</span></span><br><span class="ln" tabindex="0"><span class="t-comment"># #      = کاربر مدیر (دارای دسترسی کامل root)</span></span></div>
+    </div>
+
+    <h3>ورود به حساب کاربر مدیر (root)</h3>
+    <ul>
+      <li>در خانواده <strong>Debian / Ubuntu</strong>: از دستور <code>sudo -s</code> استفاده می‌کنیم.</li>
+      <li>در خانواده <strong>RedHat</strong>: از دستور <code>su</code> استفاده می‌کنیم.</li>
+    </ul>
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="terminal-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <span class="terminal-title">سوییچ به کاربر root</span>
+        <button class="copy-btn" onclick="copyCode(this)">کپی</button>
+      </div>
+      <div class="terminal-body" style="white-space: pre-wrap;"><span class="ln" tabindex="0"><span class="t-prompt">aidin@ubuntu:~$</span> <span class="t-cmd">sudo</span> <span class="t-opt">-s</span></span><br><span class="ln" tabindex="0"><span class="t-out">[sudo] password for aidin: </span></span><br><span class="ln" tabindex="0"><span class="t-root">root@ubuntu:~#</span></span></div>
+    </div>
+    <div class="callout warn">
+      <div class="callout-icon"></div>
+      <div><strong>دو نکته حیاتی:</strong> ۱) هنگام تایپ رمز عبور در ترمینال هیچ کاراکتری (حتی <code>*</code> یا <code>•</code>) نمایش داده نمی‌شود؛ پسورد را تایپ کرده و Enter بزنید. ۲) دستورات لینوکس <strong>حساس به حروف کوچک و بزرگ (Case-Sensitive)</strong> هستند؛ مثلاً <code>ls</code> با <code>LS</code> متفاوت است.</div>
+    </div>
+
+    <h3>دستورات خاموش و راه‌اندازی مجدد سیستم</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>دستور</th><th>کاربرد</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code tabindex="0">logout</code></td><td>خارج شدن از سیستم و رفتن به صفحه ورود (Login)</td></tr>
+          <tr><td><code tabindex="0">reboot</code></td><td>راه‌اندازی مجدد (Restart) سیستم</td></tr>
+          <tr><td><code tabindex="0">shutdown -h now</code></td><td>خاموش کردن فوری سیستم</td></tr>
+          <tr><td><code tabindex="0">shutdown -h 16:30</code></td><td>خاموش کردن سیستم در ساعت و دقیقه مشخص</td></tr>
+          <tr><td><code tabindex="0">shutdown -c</code></td><td>لغو کردن دستور shutdown زمان‌بندی‌شده</td></tr>
+          <tr><td><code tabindex="0">shutdown -r now</code></td><td>راه‌اندازی مجدد (Restart) سیستم</td></tr>
+          <tr><td><code tabindex="0">init 6</code></td><td>معادل <code tabindex="0">reboot</code> (جزوهٔ کلاس آن را ایمن‌تر می‌داند)</td></tr>
+          <tr><td><code tabindex="0">init 0</code></td><td>معادل خاموش کردن سیستم</td></tr>
+        </tbody>
+      </table>
+    </div>
+    
+  </section>
+
+  <!-- فصل ۳ -->
+  <section class="chapter-card shut" id="ch3">
+    <div class="chapter-header" tabindex="0">
+      <div class="chapter-title-group">
+        <div class="chapter-num">۳</div>
+        <h2>دستورات نمایش اطلاعات سیستم و حافظه Swap</h2>
+      </div>
+      <span class="chapter-time">۱۰ دقیقه</span>
+    </div>
+
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>دستور</th><th>کاربرد و توضیحات</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code tabindex="0">date</code></td><td>نمایش تاریخ و ساعت جاری سیستم</td></tr>
+          <tr><td><code tabindex="0">cal 2018</code></td><td>نمایش تقویم ماه‌ها (در این مثال تقویم سال ۲۰۱۸)</td></tr>
+          <tr><td><code tabindex="0">uptime</code></td><td>نمایش مدت زمان روشن بودن سیستم و کاربران فعال</td></tr>
+          <tr><td><code tabindex="0">w</code></td><td>نمایش کاربران جاری و جزئیات فعالیت آن‌ها (شامل خروجی <code tabindex="0">uptime</code>)</td></tr>
+          <tr><td><code tabindex="0">whoami</code></td><td>نمایش نام کاربر جاری که با آن وارد شده‌اید</td></tr>
+          <tr><td><code tabindex="0">uname</code></td><td>نمایش نام سیستم یونیکس (Linux)</td></tr>
+          <tr><td><code tabindex="0">uname -a</code></td><td>نمایش اطلاعات تکمیلی سیستم‌عامل شامل نسخه کرنل لینوکس</td></tr>
+          <tr><td><code tabindex="0">cat /proc/cpuinfo</code></td><td>نمایش اطلاعات کامل پردازنده (CPU)</td></tr>
+          <tr><td><code tabindex="0">cat /proc/meminfo</code></td><td>نمایش اطلاعات حافظه اصلی (RAM)</td></tr>
+          <tr><td><code tabindex="0">df -h</code></td><td>نمایش میزان استفاده از دیسک‌ها؛ گزینه <code tabindex="0">-h</code> (Human Readable) حجم را قابل خواندن نمایش می‌دهد</td></tr>
+          <tr><td><code tabindex="0">du</code></td><td>نمایش مقدار فضای استفاده‌شده توسط دایرکتوری‌ها</td></tr>
+          <tr><td><code tabindex="0">free</code></td><td>نمایش فضاهای خالی و استفاده‌شده حافظه رم و سواپ (Swap)</td></tr>
+          <tr><td><code tabindex="0">cat /proc/swaps</code></td><td>نمایش اطلاعات حافظه مجازی (Swap) شامل Filename, Type, Size, Used, Priority</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>گزینه‌های پرکاربرد دستور <code>date</code></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>گزینه (Option)</th><th>عملکرد</th></tr></thead>
+        <tbody>
+          <tr><td><code tabindex="0">--set</code></td><td>تنظیم کردن زمان سیستم</td></tr>
+          <tr><td><code tabindex="0">+%F</code></td><td>نمایش فقط تاریخ سیستم</td></tr>
+          <tr><td><code tabindex="0">+%Y</code></td><td>نمایش فقط سال میلادی</td></tr>
+          <tr><td><code tabindex="0">+%j</code></td><td>نمایش شماره روز سال (چند روز از سال گذشته)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-icon"></div>
+      <div><strong>حافظه Swap چیست؟</strong> بخشی محدود از فضای دیسک است که زمانی که حافظه فیزیکی (RAM) کاملاً پر شود، سیستم‌عامل برای مدیریت حافظه از آن استفاده می‌کند. بهتر است هنگام نصب لینوکس تنظیم شود.</div>
+    </div>
+
+    
+  </section>
+
+  <!-- فصل ۴ -->
+  <section class="chapter-card shut" id="ch4">
+    <div class="chapter-header" tabindex="0">
+      <div class="chapter-title-group">
+        <div class="chapter-num">۴</div>
+        <h2>ساختار فایل در لینوکس (Directory Structure)</h2>
+      </div>
+      <span class="chapter-time">۱۲ دقیقه</span>
+    </div>
+
+
+    <p>برخلاف ویندوز که از درایوهایی مثل <code>C:</code> و <code>D:</code> استفاده می‌کند، در لینوکس <strong>همه‌چیز از یک پوشه ریشه به نام <code>/</code> (Root) شروع می‌شود</strong>. حتی هارد اکسترنال یا دیسک شبکه نیز به عنوان یک دایرکتوری زیر شاخه ریشه متصل (Mount) می‌شود.</p>
+
+    <div class="tree-box">
+<span class="tree-dir">/</span> (دایرکتوری ریشه)
+ ├── <span class="tree-dir">/bin/</span>   <span class="tree-desc">← فایل‌های اجرایی و دستورات اصلی لینوکس (binaries)</span>
+ ├── <span class="tree-dir">/boot/</span>  <span class="tree-desc">← فایل‌های لازم برای بوت شدن سیستم (boot loader, BIOS تا systemd/init)</span>
+ ├── <span class="tree-dir">/dev/</span>   <span class="tree-desc">← فایل‌های ارتباطی سخت‌افزارها (devices: usb, cdrom, hard, sound...)</span>
+ ├── <span class="tree-dir">/etc/</span>   <span class="tree-desc">← فایل‌های تنظیمات لینوکس (Etcetera / Editable Text Configuration)</span>
+ ├── <span class="tree-dir">/home/</span>  <span class="tree-desc">← دایرکتوری خانه کاربران عادی برای نگهداری فایل‌های شخصی</span>
+ ├── <span class="tree-dir">/lib/</span>   <span class="tree-desc">← کتابخانه‌ها و راه‌های ارتباطی برنامه‌ها با سخت‌افزار و یکدیگر</span>
+ ├── <span class="tree-dir">/media/</span> <span class="tree-desc">← سخت‌افزارهای اضافه‌شده مثل USB و CD-ROM</span>
+ ├── <span class="tree-dir">/mnt/</span>   <span class="tree-desc">← برای عملیات mount کردن (گرچه در هرجای سیستم قابل انجام است)</span>
+ ├── <span class="tree-dir">/opt/</span>   <span class="tree-desc">← دایرکتوری اختیاری (optional) برای کاربر</span>
+ ├── <span class="tree-dir">/proc/</span>  <span class="tree-desc">← وضعیت لحظه‌ای فرآیندها (processes) و سخت‌افزار سیستم</span>
+ ├── <span class="tree-dir">/root/</span>  <span class="tree-desc">← دایرکتوری خانه کاربر اصلی root (جدا از سایرین به دلایل امنیتی)</span>
+ ├── <span class="tree-dir">/sbin/</span>  <span class="tree-desc">← فایل‌ها و نرم‌افزارهای سیستمی (system binaries)</span>
+ ├── <span class="tree-dir">/srv/</span>   <span class="tree-desc">← فایل‌های قابل سرو توسط سرویس‌ها مثل FTP (serve directory)</span>
+ ├── <span class="tree-dir">/tmp/</span>   <span class="tree-desc">← فایل‌های موقت (همه کاربران مجوز کامل دارند → ریسک امنیتی!)</span>
+ ├── <span class="tree-dir">/usr/</span>   <span class="tree-desc">← برنامه‌های کاربردی کاربران (user programs / unix system resources)</span>
+ └── <span class="tree-dir">/var/</span>   <span class="tree-desc">← اطلاعات متغیر مثل log فایل‌ها، cache و spool</span>
+    </div>
+
+    <div class="callout exam">
+      <div class="callout-icon"></div>
+      <div><strong>سؤال پرتکرار امتحانی:</strong> تفاوت <code>/root</code> و <code>/home</code> چیست؟ دایرکتوری <code>/home</code> خانه کاربران عادی است، ولی <code>/root</code> به دلایل امنیتی خانه مجزای کاربر مدیر (root) است. همچنین تمام کاربران در <code>/tmp</code> دسترسی کامل دارند.</div>
+    </div>
+
+    
+  </section>
+
+  <!-- فصل ۵ -->
+  <section class="chapter-card shut" id="ch5">
+    <div class="chapter-header" tabindex="0">
+      <div class="chapter-title-group">
+        <div class="chapter-num">۵</div>
+        <h2>مدیریت فایل و پوشه + File Globbing</h2>
+      </div>
+      <span class="chapter-time">۲۵ دقیقه</span>
+    </div>
+
+
+    <h3>۱. دستور <code>ls</code> (لیست کردن فایل‌ها و دایرکتوری‌ها)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>دستور / گزینه</th><th>عملکرد</th></tr></thead>
+        <tbody>
+          <tr><td><code tabindex="0">ls</code></td><td>نمایش ساده نام فایل‌ها و دایرکتوری‌ها</td></tr>
+          <tr><td><code tabindex="0">ls -l</code></td><td>نمایش جزئیات (نوع فایل، سطح دسترسی، مالک، حجم، تاریخ آخرین ویرایش)</td></tr>
+          <tr><td><code tabindex="0">ls -a</code></td><td>نمایش تمام فایل‌ها شامل فایل‌های مخفی (شروع‌شده با <code tabindex="0">.</code>)</td></tr>
+          <tr><td><code tabindex="0">ls -lh</code></td><td>نمایش جزئیات همراه با حجم به فرمت قابل خواندن (K, M, G)</td></tr>
+          <tr><td><code tabindex="0">ls -r</code></td><td>نمایش معکوس فایل‌ها و دایرکتوری‌ها</td></tr>
+          <tr><td><code tabindex="0">ls -lS</code></td><td>مرتب‌سازی بر اساس حجم (از بزرگ به کوچک)</td></tr>
+          <tr><td><code tabindex="0">mkdir --help</code></td><td>نمایش راهنمای سریع و لیست گزینه‌های یک دستور</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>۲. ناوبری و ساخت: <code>pwd</code>, <code>cd</code>, <code>mkdir</code>, <code>touch</code></h3>
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="terminal-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <span class="terminal-title">ناوبری و ایجاد فایل و پوشه</span>
+        <button class="copy-btn" onclick="copyCode(this)">کپی</button>
+      </div>
+      <div class="terminal-body" style="white-space: pre-wrap;"><span class="ln" tabindex="0"><span class="t-prompt">aidin@ubuntu:~$</span> <span class="t-cmd">pwd</span>                 <span class="t-comment"># چاپ مسیر جاری (/home/aidin)</span></span><br><span class="ln" tabindex="0"><span class="t-prompt">aidin@ubuntu:~$</span> <span class="t-cmd">cd</span> Desktop          <span class="t-comment"># ورود به پوشه Desktop</span></span><br><span class="ln" tabindex="0"><span class="t-prompt">aidin@ubuntu:~$</span> <span class="t-cmd">cd</span> ..               <span class="t-comment"># رفتن به یک دایرکتوری بالاتر (up)</span></span><br><span class="ln" tabindex="0"><span class="t-prompt">aidin@ubuntu:~$</span> <span class="t-cmd">cd</span> -                <span class="t-comment"># بازگشت به مسیر قبلی (back)</span></span><br><span class="ln" tabindex="0"><span class="t-prompt">aidin@ubuntu:~$</span> <span class="t-cmd">mkdir</span> com           <span class="t-comment"># ساخت یک پوشه به نام com</span></span><br><span class="ln" tabindex="0"><span class="t-prompt">aidin@ubuntu:~$</span> <span class="t-cmd">mkdir</span> a b c d       <span class="t-comment"># ساخت هم‌زمان چند پوشه</span></span><br><span class="ln" tabindex="0"><span class="t-prompt">aidin@ubuntu:~$</span> <span class="t-cmd">mkdir</span> <span class="t-opt">-p</span> test/a/b/c <span class="t-comment"># ساخت پوشه‌های تودرتو (parents)</span></span><br><span class="ln" tabindex="0"><span class="t-prompt">aidin@ubuntu:~$</span> <span class="t-cmd">touch</span> ali           <span class="t-comment"># ساخت فایل خالی به نام ali</span></span></div>
+    </div>
+
+    <h3>۳. حذف: <code>rmdir</code> و <code>rm</code></h3>
+    <ul>
+      <li><code>rmdir</code>: فقط برای حذف <strong>پوشه‌های خالی</strong> استفاده می‌شود.</li>
+      <li><code>rm</code>: برای حذف فایل‌ها و با گزینه <code>-r</code> برای حذف پوشه‌ها (خالی یا پر).</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>گزینه <code>rm</code></th><th>عملکرد</th></tr></thead>
+        <tbody>
+          <tr><td><code tabindex="0">-r</code></td><td>حذف بازگشتی پوشه و تمام محتویات آن</td></tr>
+          <tr><td><code tabindex="0">-f</code></td><td>حذف اجباری بدون سؤال (بهتر است استفاده نشود)</td></tr>
+          <tr><td><code tabindex="0">-i</code></td><td>ایمن‌ترین حالت؛ قبل از حذف سؤال می‌پرسد (با <code tabindex="0">y</code> تایید می‌شود)</td></tr>
+          <tr><td><code tabindex="0">-v</code></td><td>نمایش مراحل حذف (verbose)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>۴. کپی: <code>cp</code> | انتقال و تغییر نام: <code>mv</code> | نمایش: <code>cat</code></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>دستور</th><th>گزینه‌های مهم</th><th>توضیح و مثال</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code tabindex="0">cp [opt] src dst</code></td>
+            <td><code tabindex="0">-v</code> نمایش مراحل، <code tabindex="0">-i</code> سؤال قبل از overwrite، <code tabindex="0">-f</code> اجبار، <code tabindex="0">-a</code> حفظ ویژگی‌ها (owner, timestamp)، <code tabindex="0">-n</code> عدم overwrite، <code tabindex="0">-r</code> کپی پوشه</td>
+            <td><code tabindex="0">cp test a</code> (کپی فایل)<br><code tabindex="0">cp a test ~/Documents</code> (چند فایل)<br><code tabindex="0">cp -r com ~/Documents/Bahar</code> (کپی پوشه)</td>
+          </tr>
+          <tr>
+            <td><code tabindex="0">mv [opt] src dst</code></td>
+            <td><code tabindex="0">-n</code> عدم overwrite، <code tabindex="0">-b</code> گرفتن backup پیش از overwrite، <code tabindex="0">-i</code> سؤال، <code tabindex="0">-a</code> حفظ ویژگی‌ها</td>
+            <td><code tabindex="0">mv ali sara ~/Desktop</code> (انتقال)<br><code tabindex="0">mv ali reza</code> (تغییر نام)</td>
+          </tr>
+          <tr>
+            <td><code tabindex="0">cat [opt] file</code></td>
+            <td><code tabindex="0">-n</code> نمایش شماره خط، <code tabindex="0">-A</code> نمایش کاراکترهای غیرچاپی مثل انتهای خط</td>
+            <td><code tabindex="0">cat /proc/cpuinfo</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>۵. الگوهای نام‌گذاری فایل (File Globbing)</h3>
+    <ul>
+      <li><code>*</code> : هر تعداد کاراکتر یا عدد (صفر یا بیشتر) — مثل <code>ls test*</code></li>
+      <li><code>?</code> : دقیقاً یک کاراکتر یا عدد — مثل <code>ls test?</code></li>
+      <li><code>[...]</code> : تطبیق با یکی از کاراکترهای داخل کروشه — مثل <code>ls test[2B]</code> یا <code>ls test[A-B]</code></li>
+      <li><code>[!...]</code> : عدم تطبیق با کاراکترهای داخل کروشه — مثل <code>ls test[!2]</code></li>
+      <li><code>ls ?????</code> : فایل‌های ۵ حرفی | <code>ls ????[0-9]</code> : ۵ حرفی با رقم در انتها | <code>ls ????[!0-9]</code> : ۵ حرفی که آخرش عدد نیست.</li>
+    </ul>
+
+    <div class="callout tip">
+      <div class="callout-icon"></div>
+      <div><strong>تمرین‌های حل‌شده فصل ۵ (از جزوه اصلی)</strong><br>
+        <strong>۱)</strong> کپی پوشه <code>S</code> در Desktop به پوشه خودتان در Downloads با حفظ ویژگی‌ها و نمایش مراحل:<br>
+        <button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button>
+        <div class="answer-box"><code style="white-space: pre-wrap;"><span class="ln" tabindex="0">cp -r -a -v ~/Desktop/S ~/Downloads/yourname</span></code></div>
+      </div>
+    </div>
+    <div class="callout tip">
+      <div class="callout-icon"></div>
+      <div><strong>۲)</strong> کپی <code>/proc/cpuinfo</code> به فایلی به نام خودتان در Desktop، ساخت فایل همنام در Downloads، و انتقال اولی به Downloads طوری که backup گرفته شود:<br>
+        <button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button>
+        <div class="answer-box"><code style="white-space: pre-wrap;"><span class="ln" tabindex="0">cp /proc/cpuinfo ~/Desktop/ali</span></code><br><code style="white-space: pre-wrap;"><span class="ln" tabindex="0">touch ~/Downloads/ali</span></code><br><code style="white-space: pre-wrap;"><span class="ln" tabindex="0">mv -b ~/Desktop/ali ~/Downloads/</span></code></div>
+      </div>
+    </div>
+    <div class="callout tip">
+      <div class="callout-icon"></div>
+      <div><strong>۳)</strong> کپی تمام فایل‌های ۵ کاراکتری که با <code>t</code> شروع می‌شوند به پوشه Downloads:<br>
+        <button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button>
+        <div class="answer-box"><code style="white-space: pre-wrap;"><span class="ln" tabindex="0">cp t???? ~/Downloads</span></code></div>
+      </div>
+    </div>
+
+    
+  </section>
+
+  <!-- فصل ۶ -->
+  <section class="chapter-card shut" id="ch6">
+    <div class="chapter-header" tabindex="0">
+      <div class="chapter-title-group">
+        <div class="chapter-num">۶</div>
+        <h2>جست‌وجو، پردازش متن، ریدایرکت و Piping</h2>
+      </div>
+      <span class="chapter-time">۲۰ دقیقه</span>
+    </div>
+
+
+    <h3>۱. دستور <code>find</code> (جست‌وجوی دقیق و لحظه‌ای)</h3>
+    <p>ساختار کلی: <code>find [مسیر] [شرط جست‌وجو] [عملیات بعدی]</code> (در صورت ننوشتن مسیر، در دایرکتوری جاری می‌گردد).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>شرط جست‌وجو</th><th>کاربرد</th></tr></thead>
+        <tbody>
+          <tr><td><code tabindex="0">-name</code> / <code tabindex="0">-iname</code></td><td>جست‌وجو بر اساس نام (حساس / غیرحساس به حروف بزرگ و کوچک)</td></tr>
+          <tr><td><code tabindex="0">-size</code></td><td>جست‌وجو بر اساس حجم (<code tabindex="0">+50k</code> بزرگ‌تر از ۵۰، <code tabindex="0">-100k</code> کوچک‌تر از ۱۰۰، <code tabindex="0">100k</code> دقیقاً ۱۰۰)</td></tr>
+          <tr><td><code tabindex="0">-user</code> / <code tabindex="0">-group</code></td><td>بر اساس نام کاربر مالک / گروه</td></tr>
+          <tr><td><code tabindex="0">-type</code></td><td>نوع فایل (<code tabindex="0">f</code> فایل، <code tabindex="0">d</code> دایرکتوری)</td></tr>
+          <tr><td><code tabindex="0">-perm</code></td><td>بر اساس سطح دسترسی (مثلاً <code tabindex="0">-perm /a=x</code> حداقل یک نفر اجرا دارد؛ <code tabindex="0">-perm a=r</code> یعنی مجوز دقیقاً 444)</td></tr>
+          <tr><td><code tabindex="0">-mtime</code> / <code tabindex="0">-atime</code> / <code tabindex="0">-ctime</code></td><td>تاریخ آخرین ویرایش / آخرین باز شدن / آخرین تغییر وضعیت</td></tr>
+          <tr><td><code tabindex="0">-empty</code></td><td>یافتن فایل‌ها یا پوشه‌های خالی</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="terminal-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <span class="terminal-title">مثال‌های امتحانی find</span>
+        <button class="copy-btn" onclick="copyCode(this)">کپی</button>
+      </div>
+      <div class="terminal-body" style="white-space: pre-wrap;"><span class="ln" tabindex="0"><span class="t-cmd">find</span> / <span class="t-opt">-type f -name</span> <span class="t-str">"*.php"</span></span><br><span class="ln" tabindex="0"><span class="t-cmd">find</span> / <span class="t-opt">-type d -user</span> sama <span class="t-opt">-group</span> developer</span><br><span class="ln" tabindex="0"><span class="t-cmd">find</span> / <span class="t-opt">-size</span> +50k <span class="t-opt">-size</span> -100k</span><br><span class="ln" tabindex="0"><span class="t-cmd">find</span> <span class="t-opt">-type d -name</span> test <span class="t-opt">-exec</span> rm -r {} +   <span class="t-comment"># یافتن و حذف پوشه‌های test</span></span></div>
+    </div>
+
+    <h3>۲. دستور <code>locate</code> (جست‌وجوی فوق‌سریع)</h3>
+    <p>برخلاف <code>find</code> که کل سیستم را می‌گردد، <code>locate</code> از دیتابیس <code>mlocate.db</code> استفاده می‌کند و بسیار سریع‌تر است.</p>
+    <p>مثال: <code>locate -i -n 2 aaa</code> (یافتن ۲ نتیجه اول شامل aaa بدون حساسیت به بزرگی و کوچکی حروف).</p>
+
+    <h3>۳. پردازش متن: <code>wc</code>, <code>cut</code>, <code>grep</code>, <code>less</code>, <code>head</code>, <code>tail</code></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>دستور</th><th>گزینه‌های اصلی</th><th>مثال</th></tr></thead>
+        <tbody>
+          <tr><td><code tabindex="0">wc</code> (Word Count)</td><td><code tabindex="0">-l</code> خط، <code tabindex="0">-w</code> کلمه، <code tabindex="0">-c</code> بایت، <code tabindex="0">-m</code> کاراکتر، <code tabindex="0">-L</code> طول بلندترین خط</td><td><code tabindex="0">wc /proc/cpuinfo</code></td></tr>
+          <tr><td><code tabindex="0">cut</code></td><td><code tabindex="0">-b</code> بر اساس بایت، <code tabindex="0">-d</code> جداکننده (فیلد)، <code tabindex="0">-f</code> شماره فیلد</td><td><code tabindex="0">cut -d: -f1 /proc/cpuinfo</code></td></tr>
+          <tr><td><code tabindex="0">grep</code></td><td><code tabindex="0">-n</code> شماره خط، <code tabindex="0">-c</code> تعداد خطوط، <code tabindex="0">-i</code> بدون حساسیت حروف، <code tabindex="0">-A N</code> خط‌های بعد، <code tabindex="0">-B N</code> خط‌های قبل</td><td><code tabindex="0">grep -n root /etc/passwd</code><br><code tabindex="0">grep -A 2 -B 2 book shiraz &gt; Videos/s</code></td></tr>
+          <tr><td><code tabindex="0">less</code></td><td>نمایش صفحه‌به‌صفحه (<code tabindex="0">q</code> خروج، <code tabindex="0">/</code> جست‌وجو، <code tabindex="0">v</code> ویرایش)</td><td><code tabindex="0">less /etc/passwd</code></td></tr>
+          <tr><td><code tabindex="0">head</code> / <code tabindex="0">tail</code></td><td><code tabindex="0">-n</code> تعداد خط، <code tabindex="0">-c</code> تعداد بایت (از ابتدا / از انتها)</td><td><code tabindex="0">head -n 6 /etc/passwd</code><br><code tabindex="0">tail -n 40 /etc/passwd</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>۴. ریدایرکت (<code>&gt;</code>, <code>&gt;&gt;</code>, <code>2&gt;</code>, <code>&amp;&gt;</code>) و metadata (<code>stat</code>)</h3>
+    <ul>
+      <li><code>&gt;</code> : <strong>Overwrite</strong> (حذف محتویات قبلی فایل و نوشتن خروجی جدید) — مثل <code>ls -l &gt; shiraz</code></li>
+      <li><code>&gt;&gt;</code> : <strong>Append</strong> (اضافه کردن به انتهای فایل بدون حذف محتویات قبلی) — مثل <code>echo ali &gt;&gt; shiraz</code></li>
+      <li><code>2&gt;</code> : هدایت پیام خطا (stderr) به فایل — مثل <code>LS 2&gt; error.txt</code></li>
+      <li><code>&amp;&gt;</code> : هدایت هم‌زمان خروجی و خطا به فایل</li>
+      <li><code>stat shiraz</code> : نمایش metadata کامل یک فایل</li>
+    </ul>
+
+    <h3>۵. لوله‌کشی (Piping با عملگر <code>|</code>)</h3>
+    <p>خروجی دستور اول را به عنوان ورودی دستور دوم می‌فرستد. مثال: نمایش خطوط ۶ تا ۱۰ فایل <code>/etc/passwd</code>:</p>
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="terminal-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+        <span class="terminal-title">Piping &amp; compgen</span>
+        <button class="copy-btn" onclick="copyCode(this)">کپی</button>
+      </div>
+      <div class="terminal-body" style="white-space: pre-wrap;"><span class="ln" tabindex="0"><span class="t-cmd">head</span> <span class="t-opt">-n 10</span> /etc/passwd | <span class="t-cmd">tail</span> <span class="t-opt">-n 5</span></span><br><span class="ln" tabindex="0"><span class="t-cmd">compgen</span> <span class="t-opt">-c</span> | <span class="t-cmd">grep</span> <span class="t-str">^ls</span>   <span class="t-comment"># علامت ^ یعنی با ls شروع شود</span></span></div>
+    </div>
+
+    
+  <div class="pipe"><h3>ببین لوله چطور کار می‌کند</h3><code dir="ltr">head -n 10 file | tail -n 5</code>
+<div class="nums" dir="ltr"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span></div><div class="btns"><button onclick="pipe(0)">کل فایل</button><button onclick="pipe(1)">بعد از head</button><button onclick="pipe(2)">بعد از tail</button></div></div></section>
+
+  <!-- فصل ۷ -->
+  <section class="chapter-card shut" id="ch7">
+    <div class="chapter-header" tabindex="0">
+      <div class="chapter-title-group">
+        <div class="chapter-num">۷</div>
+        <h2>نوع دستورات، alias، مستندسازی و متغیرها</h2>
+      </div>
+      <span class="chapter-time">۱۰ دقیقه</span>
+    </div>
+
+
+    <h3>دستورات شناسایی و مستندسازی</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>دستور</th><th>کاربرد</th></tr></thead>
+        <tbody>
+          <tr><td><code tabindex="0">type cmd</code></td><td>مشخص می‌کند دستور <strong>داخلی</strong> (shell builtin)، <strong>خارجی</strong> یا <strong>تابع/alias</strong> است (تمرین: <code tabindex="0">type cp cd ls</code>)</td></tr>
+          <tr><td><code tabindex="0">alias lv='ls -lash'</code></td><td>ساخت نام مستعار (موقت). برای دائمی کردن آن را در <code tabindex="0">~/.bashrc</code> با <code tabindex="0">nano</code> قرار داده و <code tabindex="0">source ~/.bashrc</code> بزنید</td></tr>
+          <tr><td><code tabindex="0">compgen -c</code></td><td>نمایش تمام دستورات قابل اجرا</td></tr>
+          <tr><td><code tabindex="0">which ls</code></td><td>یافتن مکان دقیق فایل اجرایی دستور در مسیر <code tabindex="0">$PATH</code></td></tr>
+          <tr><td><code tabindex="0">whereis ls</code></td><td>برگرداندن آدرس فایل اجرایی، سورس و صفحات راهنمای (man) دستور</td></tr>
+          <tr><td><code tabindex="0">man ls</code></td><td>کتابچه راهنمای کامل (بخش‌های NAME, SYNOPSIS, DESCRIPTION, AUTHOR, SEE ALSO) — خروج: <code tabindex="0">q</code></td></tr>
+          <tr><td><code tabindex="0">whatis ls</code></td><td>نمایش توضیح بسیار کوتاه و یک‌خطی از man page</td></tr>
+          <tr><td><code tabindex="0">info ls</code></td><td>راهنمای جامع‌تر با ساختار وب‌سایت (پیمایش با PgUp/PgDn، لینک بعدی با Tab، خروج با q)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>مدیریت صفحه نمایش و تاریخچه</h3>
+    <ul>
+      <li><code>clear</code> : پاک کردن صفحه ترمینال (اطلاعات پاک نمی‌شود).</li>
+      <li><code>reset</code> : ریست کردن بافر صفحه.</li>
+      <li><code>history</code> : نمایش دستورات قبلی (با عدد جلوی آن مثل <code>history 10</code> تعداد را محدود می‌کند؛ در فایل <code>~/.bash_history</code> ذخیره می‌شود و با ریبوت پاک نمی‌شود).</li>
+    </ul>
+
+    <h3>دستور <code>echo</code> و کاراکترهای قالب‌بندی</h3>
+    <p>برای فعال کردن کاراکترهای ویژه در <code>echo</code> باید از گزینه <code>-e</code> استفاده کنید: <code>\n</code> (خط جدید)، <code>\t</code> (فاصله Tab)، <code>\v</code> (Tab عمودی)، <code>\b</code> (حذف کاراکتر قبل)، <code>\r</code> (بازگشت به ابتدای خط)، <code>\\</code> (اسلش).</p>
+    <p><strong>Quoting:</strong> تک‌کوتیشن <code>' '</code> معنای اکثر کاراکترها را از بین می‌برد؛ بک‌اسلش <code>\</code> معنای کاراکتر بعدی را خنثی می‌کند؛ <code>$</code> برای جایگزینی متغیر است.</p>
+
+    <h3>متغیرهای Shell و متغیرهای محیطی</h3>
+    <ul>
+      <li><strong>متغیرهای Shell:</strong> در لایه bash تعریف می‌شوند، قابلیت ارث‌بری ندارند و معمولاً با حروف کوچک هستند (مثل <code>x=20</code> و چاپ با <code>echo $x</code>).</li>
+      <li><strong>متغیرهای محیطی (Environment):</strong> از پیش تعریف‌شده هستند: <code>$SHELL</code> (نوع پوسته)، <code>$HOME</code> (مسیر خانه)، <code>$USER</code> (نام کاربر جاری)، <code>$RANDOM</code> (عدد تصادفی).</li>
+    </ul>
+
+    
+  </section>
+
+  <!-- فصل ۸ -->
+  <section class="chapter-card shut" id="ch8">
+    <div class="chapter-header" tabindex="0">
+      <div class="chapter-title-group">
+        <div class="chapter-num">۸</div>
+        <h2>مجوزها (chmod)، انواع کاربران و مدیریت حساب‌ها</h2>
+      </div>
+      <span class="chapter-time">۱۸ دقیقه</span>
+    </div>
+
+
+    <h3>۱. خواندن خروجی <code>ls -l</code> و تغییر مجوز با <code>chmod</code></h3>
+    <p>کاراکتر اول نوع فایل را نشان می‌دهد: <code>-</code> (فایل معمولی)، <code>d</code> (دایرکتوری)، <code>l</code> (لینک). پس از آن ۳ دسته سه‌تایی مجوز به ترتیب برای <strong>user (u)</strong>، <strong>group (g)</strong> و <strong>other (o)</strong> قرار دارد: <code>r</code> خواندن (4)، <code>w</code> نوشتن (2)، <code>x</code> اجرا (1).</p>
+
+    <!-- ماشین حساب تعاملی chmod -->
+    <div class="chmod-calc">
+      <h4>ماشین حساب تعاملی <code>chmod</code></h4>
+      <div class="chmod-grid">
+        <div class="chmod-group">
+          <strong>User (u)</strong>
+          <label><input type="checkbox" class="cm" data-g="u" value="4" checked="" onchange="calcChmod()"> r (خواندن - 4)</label>
+          <label><input type="checkbox" class="cm" data-g="u" value="2" checked="" onchange="calcChmod()"> w (نوشتن - 2)</label>
+          <label><input type="checkbox" class="cm" data-g="u" value="1" checked="" onchange="calcChmod()"> x (اجرا - 1)</label>
+        </div>
+        <div class="chmod-group">
+          <strong>Group (g)</strong>
+          <label><input type="checkbox" class="cm" data-g="g" value="4" checked="" onchange="calcChmod()"> r (خواندن - 4)</label>
+          <label><input type="checkbox" class="cm" data-g="g" value="2" onchange="calcChmod()"> w (نوشتن - 2)</label>
+          <label><input type="checkbox" class="cm" data-g="g" value="1" onchange="calcChmod()"> x (اجرا - 1)</label>
+        </div>
+        <div class="chmod-group">
+          <strong>Other (o)</strong>
+          <label><input type="checkbox" class="cm" data-g="o" value="4" onchange="calcChmod()"> r (خواندن - 4)</label>
+          <label><input type="checkbox" class="cm" data-g="o" value="2" onchange="calcChmod()"> w (نوشتن - 2)</label>
+          <label><input type="checkbox" class="cm" data-g="o" value="1" onchange="calcChmod()"> x (اجرا - 1)</label>
+        </div>
+      </div>
+      <div class="chmod-result" id="chmodOutput">chmod -v 740 passwd   |   -rwxr-----</div>
+    </div>
+
+    <div class="callout tip">
+      <div class="callout-icon"></div>
+      <div><strong>روش نمادین (Symbolic):</strong> <code>chmod -v a-rwx passwd</code> (حذف همه مجوزها = <code>000</code>) | <code>chmod -v ug+rw passwd</code> (افزودن خواندن و نوشتن به user و group = <code>660</code>).</div>
+    </div>
+
+    <h3>۲. انواع ۵گانه کاربران در لینوکس</h3>
+    <ol>
+      <li><strong>کاربر مدیر (root / Super user):</strong> دسترسی کامل به تمام منابع (معادل Administrator در ویندوز).</li>
+      <li><strong>کاربر عادی (Regular / Normal):</strong> کارهای روزمره داخل home directory خود (معادل Users در ویندوز).</li>
+      <li><strong>کاربر سرویس (Service / Network Account):</strong> واسط اجرای سرویس‌هایی مثل Apache, Squid, DNS, Print.</li>
+      <li><strong>کاربر سیستم (System Account):</strong> اولین کاربری که پس از root ساخته می‌شود؛ دسترسی بالاتر از کاربر عادی اما کمتر از root.</li>
+      <li><strong>کاربر Pseudo:</strong> کاربر واسط برای اجرای موقت یک برنامه یا دستور با دسترسی‌های بالاتر.</li>
+    </ol>
+
+    <h3>۳. ساختار فایل <code>/etc/passwd</code></h3>
+    <div class="terminal">
+      <div class="terminal-header"><div class="terminal-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div><span class="terminal-title">فرمت هر خط در /etc/passwd</span></div>
+      <div class="terminal-body" style="white-space: pre-wrap;"><span class="ln" tabindex="0">[username]:[x]:[UID]:[GID]:[Comment]:[Home directory]:[Default shell]</span><br><span class="ln" tabindex="0"><span class="t-comment"># x = رمز عبور رمزنگاری‌شده در /etc/shadow نگهداری می‌شود</span></span><br><span class="ln" tabindex="0"><span class="t-comment"># UID کاربران عادی از 1000 شروع می‌شود (RedHat قدیمی: 500)</span></span></div>
+    </div>
+
+    <h3>۴. دستورات مدیریت کاربر و گروه</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>دستور</th><th>گزینه‌های اصلی</th><th>مثال کاربردی</th></tr></thead>
+        <tbody>
+          <tr><td><code tabindex="0">useradd</code></td><td><code tabindex="0">-c</code> توضیح، <code tabindex="0">-d</code> دایرکتوری خانه، <code tabindex="0">-g</code> گروه اصلی، <code tabindex="0">-G</code> گروه‌های فرعی، <code tabindex="0">-e</code> تاریخ انقضا، <code tabindex="0">-r</code> سیستمی، <code tabindex="0">-u</code> UID، <code tabindex="0">-N</code> بدون گروه، <code tabindex="0">-l</code> ثبت‌نشدن در lastlog</td><td><code tabindex="0">useradd -e 2018-11-30 -u 550 test</code><br><code tabindex="0">useradd -g backup -G group1,group2 test1</code></td></tr>
+          <tr><td><code tabindex="0">passwd</code></td><td><code tabindex="0">-d</code> حذف رمز، <code tabindex="0">-u</code> باز کردن قفل، <code tabindex="0">-l</code> قفل کردن رمز</td><td><code tabindex="0">passwd test</code></td></tr>
+          <tr><td><code tabindex="0">usermod</code></td><td><code tabindex="0">-L</code> غیرفعال کردن، <code tabindex="0">-U</code> فعال کردن، <code tabindex="0">-g</code>/<code tabindex="0">-G</code> تغییر گروه، <code tabindex="0">-l</code> تغییر نام، <code tabindex="0">-d</code> تغییر خانه، <code tabindex="0">-u</code> تغییر UID</td><td><code tabindex="0">usermod -l test5 -G group1 test1</code></td></tr>
+          <tr><td><code tabindex="0">userdel</code></td><td><code tabindex="0">-r</code> حذف حساب همراه با دایرکتوری خانه و فایل‌ها</td><td><code tabindex="0">userdel -r test</code></td></tr>
+          <tr><td><code tabindex="0">groupadd</code></td><td><code tabindex="0">-g</code> تعیین شناسه گروه (GID)</td><td><code tabindex="0">groupadd -g 650 group1</code></td></tr>
+          <tr><td><code tabindex="0">groupmod</code></td><td><code tabindex="0">-g</code> تغییر GID، <code tabindex="0">-n</code> تغییر نام گروه</td><td><code tabindex="0">groupmod -n group2 -g 652 group1</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- آزمون نهایی -->
+  <section class="chapter-card shut" id="ch9">
+    <div class="chapter-header" tabindex="0">
+      <div class="chapter-title-group">
+        <div class="chapter-num"></div>
+        <h2>آزمون نهایی خودارزیابی</h2>
+      </div>
+      <span class="chapter-time">مرور سریع</span>
+    </div>
+
+    <div class="quiz-item" data-ans="b">
+      <p><strong>۱. کدام دستور برای لغو کردن عملیات <code>shutdown</code> زمان‌بندی‌شده به کار می‌رود؟</strong></p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q1" value="a" onchange="checkQuiz(this)"> <code>shutdown -r now</code></label>
+        <label><input type="radio" name="q1" value="b" onchange="checkQuiz(this)"> <code>shutdown -c</code></label>
+        <label><input type="radio" name="q1" value="c" onchange="checkQuiz(this)"> <code>init 0</code></label>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-item" data-ans="c">
+      <p><strong>۲. در ساختار درختی لینوکس، فایل‌های تنظیمات سیستم در کدام دایرکتوری قرار دارند؟</strong></p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q2" value="a" onchange="checkQuiz(this)"> <code>/dev</code></label>
+        <label><input type="radio" name="q2" value="b" onchange="checkQuiz(this)"> <code>/var</code></label>
+        <label><input type="radio" name="q2" value="c" onchange="checkQuiz(this)"> <code>/etc</code></label>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-item" data-ans="a">
+      <p><strong>۳. کدام گزینه در دستور <code>chmod</code> معادل «کاربر: همه مجوزها، گروه: فقط خواندن، سایرین: بدون مجوز» است؟</strong></p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q3" value="a" onchange="checkQuiz(this)"> <code>chmod 740 file</code></label>
+        <label><input type="radio" name="q3" value="b" onchange="checkQuiz(this)"> <code>chmod 750 file</code></label>
+        <label><input type="radio" name="q3" value="c" onchange="checkQuiz(this)"> <code>chmod 640 file</code></label>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+
+    <div class="quiz-item" data-ans="b">
+      <p><strong>۴. برای حذف یک کاربر <em>به همراه</em> دایرکتوری خانه و فایل‌هایش کدام دستور را می‌زنیم؟</strong></p>
+      <div class="quiz-options">
+        <label><input type="radio" name="q4" value="a" onchange="checkQuiz(this)"> <code>userdel test</code></label>
+        <label><input type="radio" name="q4" value="b" onchange="checkQuiz(this)"> <code>userdel -r test</code></label>
+        <label><input type="radio" name="q4" value="c" onchange="checkQuiz(this)"> <code>passwd -d test</code></label>
+      </div>
+      <div class="quiz-feedback"></div>
+    </div>
+  </section>
+
+  <!-- مرجع سریع -->
+  <section class="chapter-card shut" id="ch10">
+    <div class="chapter-header" tabindex="0">
+      <div class="chapter-title-group">
+        <div class="chapter-num"></div>
+        <h2>مرجع سریع تمام دستورات (Cheat Sheet)</h2>
+      </div>
+      <span class="chapter-time">قابل جست‌وجو</span>
+    </div>
+    <input type="text" class="ref-filter" id="refFilter" placeholder="نام دستور یا کاربرد را تایپ کنید (مثلاً: find, user, swap)..." oninput="filterCheatSheet()">
+    <div class="table-wrap">
+      <table id="cheatTable">
+        <thead><tr><th>دستور</th><th>دسته‌بندی</th><th>کاربرد خلاصه</th></tr></thead>
+        <tbody>
+          <tr><td><code tabindex="0">sudo -s</code> / <code tabindex="0">su</code></td><td>کاربر root</td><td>ورود به حساب root (Debian / RedHat)</td></tr>
+          <tr><td><code tabindex="0">shutdown -h/-r/-c</code></td><td>کنترل سیستم</td><td>خاموش / ریستارت / لغو shutdown</td></tr>
+          <tr><td><code tabindex="0">init 0</code> / <code tabindex="0">init 6</code></td><td>کنترل سیستم</td><td>خاموش / ریستارت ایمن</td></tr>
+          <tr><td><code tabindex="0">date</code> / <code tabindex="0">cal</code> / <code tabindex="0">uptime</code></td><td>اطلاعات سیستم</td><td>تاریخ / تقویم / مدت روشن بودن</td></tr>
+          <tr><td><code tabindex="0">w</code> / <code tabindex="0">whoami</code> / <code tabindex="0">uname -a</code></td><td>اطلاعات سیستم</td><td>کاربران فعال / کاربر جاری / اطلاعات کرنل</td></tr>
+          <tr><td><code tabindex="0">cat /proc/cpuinfo</code></td><td>سخت‌افزار</td><td>اطلاعات پردازنده</td></tr>
+          <tr><td><code tabindex="0">cat /proc/meminfo</code> / <code tabindex="0">swaps</code></td><td>سخت‌افزار</td><td>اطلاعات RAM و حافظه مجازی Swap</td></tr>
+          <tr><td><code tabindex="0">df -h</code> / <code tabindex="0">du</code> / <code tabindex="0">free</code></td><td>حافظه و دیسک</td><td>مصرف دیسک / حجم پوشه‌ها / رم و سواپ</td></tr>
+          <tr><td><code tabindex="0">ls -l/-a/-lh/-r/-lS</code></td><td>فایل و پوشه</td><td>فهرست کردن فایل‌ها با جزئیات و مرتب‌سازی</td></tr>
+          <tr><td><code tabindex="0">pwd</code> / <code tabindex="0">cd</code> / <code tabindex="0">cd ..</code> / <code tabindex="0">cd -</code></td><td>ناوبری</td><td>مسیر جاری / جابه‌جایی / بالا / مسیر قبلی</td></tr>
+          <tr><td><code tabindex="0">mkdir -p</code> / <code tabindex="0">touch</code></td><td>ایجاد</td><td>ساخت پوشه تودرتو / ساخت فایل خالی</td></tr>
+          <tr><td><code tabindex="0">rmdir</code> / <code tabindex="0">rm -r -i -v</code></td><td>حذف</td><td>حذف پوشه خالی / حذف فایل و پوشه غیرخالی</td></tr>
+          <tr><td><code tabindex="0">cp -r -a -v</code> / <code tabindex="0">mv -b</code></td><td>کپی و انتقال</td><td>کپی با حفظ ویژگی / انتقال و backup</td></tr>
+          <tr><td><code tabindex="0">cat -n -A</code> / <code tabindex="0">less</code></td><td>نمایش</td><td>نمایش کامل / صفحه‌به‌صفحه فایل</td></tr>
+          <tr><td><code tabindex="0">head</code> / <code tabindex="0">tail</code></td><td>پردازش متن</td><td>خطوط/بایت‌های ابتدایی یا انتهایی فایل</td></tr>
+          <tr><td><code tabindex="0">find</code> / <code tabindex="0">locate</code></td><td>جست‌وجو</td><td>جست‌وجوی زنده و دقیق / جست‌وجوی سریع با دیتابیس</td></tr>
+          <tr><td><code tabindex="0">wc</code> / <code tabindex="0">cut -d -f</code> / <code tabindex="0">grep</code></td><td>پردازش متن</td><td>شمارش / برش ستون / جست‌وجوی الگو در متن</td></tr>
+          <tr><td><code tabindex="0">stat</code></td><td>فایل</td><td>نمایش metadata فایل</td></tr>
+          <tr><td><code tabindex="0">type</code> / <code tabindex="0">alias</code> / <code tabindex="0">compgen -c</code></td><td>شل</td><td>نوع دستور / نام مستعار / لیست دستورات</td></tr>
+          <tr><td><code tabindex="0">which</code> / <code tabindex="0">whereis</code></td><td>مکان‌یابی</td><td>مکان فایل اجرایی / فایل‌های مرتبط با دستور</td></tr>
+          <tr><td><code tabindex="0">man</code> / <code tabindex="0">whatis</code> / <code tabindex="0">info</code></td><td>راهنما</td><td>مستندات کامل / خلاصه / وب‌مانند</td></tr>
+          <tr><td><code tabindex="0">clear</code> / <code tabindex="0">reset</code> / <code tabindex="0">history</code></td><td>ترمینال</td><td>پاک کردن صفحه / ریست بافر / تاریخچه دستورات</td></tr>
+          <tr><td><code tabindex="0">echo -e</code></td><td>خروجی</td><td>چاپ متن و متغیر با کاراکترهای کنترلی</td></tr>
+          <tr><td><code tabindex="0">chmod</code></td><td>امنیت</td><td>تغییر مجوزهای rwx به صورت عددی یا نمادین</td></tr>
+          <tr><td><code tabindex="0">useradd</code> / <code tabindex="0">passwd</code> / <code tabindex="0">usermod</code> / <code tabindex="0">userdel -r</code></td><td>مدیریت کاربر</td><td>ایجاد، رمز، ویرایش و حذف کامل کاربر</td></tr>
+          <tr><td><code tabindex="0">groupadd</code> / <code tabindex="0">groupmod</code></td><td>مدیریت گروه</td><td>ایجاد و ویرایش مشخصات گروه</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+<section class="chapter-card shut" id="exam"><div class="chapter-header" tabindex="0"><h2>نمونه سؤال امتحان</h2></div><p>روی هر خط پاسخ بزنید تا توضیحش باز شود. نام کاربر و فایل sina است.</p><h3>آزمون ۱ — نیمسال دوم ۱۴۰۴–۱۴۰۵</h3><div class="callout tip"><div><strong>۱) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">uname</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>خروجی: Linux</p></div></div></div><div class="callout tip"><div><strong>۲) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">date +%Y</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>خروجی: 2026 (سال جاری). در برگه dat آمده که غلط تایپی است؛ خود dat خطای command not found می‌دهد.</p></div></div></div><div class="callout tip"><div><strong>۳) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">grep -A 2 aa</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>چون فایل ندارد منتظر ورودی صفحه‌کلید می‌ماند؛ هر خط دارای aa و دو خط بعدش را چاپ می‌کند.</p></div></div></div><div class="callout tip"><div><strong>۴) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">ls -lh</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>فهرست با جزئیات و حجم خوانا (K, M, G).</p></div></div></div><div class="callout tip"><div><strong>۵) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">tac</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>خط‌ها را از آخر به اول چاپ می‌کند (بدون فایل، پس از Ctrl+D).</p></div></div></div><div class="callout tip"><div><strong>۶) دو خط قبل و دو خط بعد از واژهٔ game در /etc/passwd را در فایلی به نام خودتان بریزید، در Desktop قرار دهید و طوری به Downloads منتقل کنید که نسخهٔ پشتیبان آنجا ایجاد شود و مراحل نمایش داده شود.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">grep -B 2 -A 2 game /etc/passwd &gt; sina</span><br><span class="ln" tabindex="0">mv -v sina ~/Desktop/</span><br><span class="ln" tabindex="0">cp -v ~/Desktop/sina ~/Downloads/sina.bak</span><br><span class="ln" tabindex="0">mv -v ~/Desktop/sina ~/Downloads/</span></code><p>mv -b فقط وقتی پشتیبان می‌سازد که فایل مقصد از قبل وجود داشته باشد؛ برای همین جداگانه نسخهٔ sina.bak ساختیم.</p></div></div></div><div class="callout tip"><div><strong>۷) فایل‌های ۵ حرفی که با t شروع می‌شوند و حجمشان بین 30kb و 50kb است را پاک کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">find . -type f -name 't????' -size +30k -size -50k -exec rm -v {} \;</span></code></div></div></div><div class="callout tip"><div><strong>۸) فایل سؤال قبل فقط مجوز اجرا برای کاربر و گروه داشته باشد.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">chmod -v 110 ~/Downloads/sina</span></code></div></div></div><div class="callout tip"><div><strong>۹) منطقه زمانی سیستم را دبی و ساعت را ۱۰:۳۸ تنظیم کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">sudo timedatectl set-ntp false</span><br><span class="ln" tabindex="0">sudo timedatectl set-timezone Asia/Dubai</span><br><span class="ln" tabindex="0">sudo date --set "10:38"</span></code><p>خط اول همگام‌سازی خودکار ساعت را خاموش می‌کند.</p></div></div></div><div class="callout tip"><div><strong>۱۰) کاربری با نام خودتان با شناسه 652، عضو گروه اصلی games و گروه‌های gr2 و gr3 با شناسه‌های ۱۰۴۵ و ۱۰۴۷ ایجاد کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">sudo groupadd -g 1045 gr2</span><br><span class="ln" tabindex="0">sudo groupadd -g 1047 gr3</span><br><span class="ln" tabindex="0">sudo useradd -m -u 652 -g games -G gr2,gr3 sina</span></code></div></div></div><div class="callout tip"><div><strong>۱۱) تاریخ (انقضای) کاربر سؤال قبل را آخر سال ۲۰۲۲ قرار دهید و شناسهٔ گروه gr1 را ۶۸۵ کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">sudo usermod -e 2022-12-31 sina</span><br><span class="ln" tabindex="0">sudo groupadd -f gr1</span><br><span class="ln" tabindex="0">sudo groupmod -g 685 gr1</span></code><p>تاریخ گذشته است، پس حساب منقضی می‌شود. gr1 در سؤال‌های قبل ساخته نشده، برای همین اول آن را می‌سازیم.</p></div></div></div><div class="callout tip"><div><strong>۱۲) همهٔ دستورهای موجود که با ls شروع می‌شوند را پیدا کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">compgen -c | grep '^ls'</span></code></div></div></div><h3>آزمون ۲ — نیمسال اول ۱۴۰۴–۱۴۰۵</h3><div class="callout tip"><div><strong>۱) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">less /etc/passwd | grep -C 2 game</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>خط‌های دارای game به همراه دو خط قبل و بعد.</p></div></div></div><div class="callout tip"><div><strong>۲) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">history -c</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>تاریخچهٔ دستورهای همین نشست پاک می‌شود؛ خروجی ندارد.</p></div></div></div><div class="callout tip"><div><strong>۳) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">locate -c aaa</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>فقط تعداد مسیرهایی که aaa دارند.</p></div></div></div><div class="callout tip"><div><strong>۴) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">ls -latr</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>همهٔ فایل‌ها با جزئیات، مرتب بر اساس زمان؛ قدیمی‌ترین اول.</p></div></div></div><div class="callout tip"><div><strong>۵) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">rev</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>حروف هر خط را برعکس چاپ می‌کند.</p></div></div></div><div class="callout tip"><div><strong>۶) در Desktop فایلی به نام خودتان از /proc/cpuinfo بسازید که انتهایش خطای تایپ اشتباه LS باشد، سپس با حفظ ویژگی‌ها و نمایش مراحل به پوشه‌ای همنام در Downloads کپی کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">cd ~/Desktop</span><br><span class="ln" tabindex="0">cat /proc/cpuinfo &gt; sina</span><br><span class="ln" tabindex="0">LS 2&gt;&gt; sina</span><br><span class="ln" tabindex="0">mkdir -p ~/Downloads/sina</span><br><span class="ln" tabindex="0">cp -av sina ~/Downloads/sina/</span></code></div></div></div><div class="callout tip"><div><strong>۷) فایل سؤال قبل فقط مجوز خواندن و نوشتن برای مالک و دیگران داشته باشد.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">chmod -v 606 ~/Desktop/sina</span></code></div></div></div><div class="callout tip"><div><strong>۸) همهٔ فایل‌های ۵ حرفی با پسوند .html که فقط مجوز خواندن دارند را پیدا کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">find . -type f -name '?????.html' -perm 444</span></code></div></div></div><div class="callout tip"><div><strong>۹) خطوط ۵ تا ۱۰ فایل /etc/passwd را نشان دهید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">head -n 10 /etc/passwd | tail -n 6</span></code><p>از ۵ تا ۱۰ با خود این دو خط، شش خط است.</p></div></div></div><div class="callout tip"><div><strong>۱۰) کاربری با نام خودتان با شناسه 652، عضو گروه اصلی games و گروه‌های gr2 و gr3 با شناسه‌های ۱۰۴۵ و ۱۰۴۷ ایجاد کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">sudo groupadd -g 1045 gr2</span><br><span class="ln" tabindex="0">sudo groupadd -g 1047 gr3</span><br><span class="ln" tabindex="0">sudo useradd -m -u 652 -g games -G gr2,gr3 sina</span></code></div></div></div><div class="callout tip"><div><strong>۱۱) مسیر home directory کاربر سؤال قبل را /home/root کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">sudo usermod -d /home/root sina</span></code></div></div></div><div class="callout tip"><div><strong>۱۲) فیلد ششم /etc/passwd را جدا و در فایلی به نام خودتان در مسیر جاری ذخیره کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">cut -d: -f6 /etc/passwd &gt; sina</span></code></div></div></div><h3>آزمون ۳ — نیمسال اول ۱۴۰۴–۱۴۰۵</h3><div class="callout tip"><div><strong>۱) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">uname</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>خروجی: Linux</p></div></div></div><div class="callout tip"><div><strong>۲) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">date +%F</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>خروجی: 2026-12-26 (تاریخ امروزِ سیستم). در برگه dat آمده که غلط تایپی است؛ خود dat خطای command not found می‌دهد.</p></div></div></div><div class="callout tip"><div><strong>۳) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">grep -C 2 aa</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>منتظر ورودی؛ خط دارای aa با دو خط قبل و بعد.</p></div></div></div><div class="callout tip"><div><strong>۴) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">ls -lsr</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>فهرست با جزئیات و تعداد بلوک، به ترتیب معکوس نام.</p></div></div></div><div class="callout tip"><div><strong>۵) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">compgen -c</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>نام همهٔ دستورهای قابل اجرا.</p></div></div></div><div class="callout tip"><div><strong>۶) در فایلی به نام خودتان چهار خط بعد از واژهٔ model در /proc/cpuinfo را بریزید، در Desktop قرار دهید و با تأیید و نمایش مراحل به Downloads کپی کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">grep -A 4 model /proc/cpuinfo &gt; sina</span><br><span class="ln" tabindex="0">mv -v sina ~/Desktop/</span><br><span class="ln" tabindex="0">cp -iv ~/Desktop/sina ~/Downloads/</span></code><p>روی لینوکس ARM (مثل ماشین مجازی مک M5) واژهٔ model معمولاً وجود ندارد و فایل خالی می‌شود. -i فقط وقتی تأیید می‌گیرد که فایل مقصد از قبل باشد.</p></div></div></div><div class="callout tip"><div><strong>۷) فایل‌های ۶ حرفی که با t شروع می‌شوند و به حرف ختم نمی‌شوند را با جزئیات فهرست کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">ls -l t????[![:alpha:]]</span></code></div></div></div><div class="callout tip"><div><strong>۸) از فایل سؤال قبل‌تر مجوز اجرا را از کاربر، گروه و دیگران بگیرید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">chmod -v a-x ~/Downloads/sina</span></code></div></div></div><div class="callout tip"><div><strong>۹) منطقه زمانی سیستم را دبی و ساعت را ۱۰:۳۸ تنظیم کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">sudo timedatectl set-ntp false</span><br><span class="ln" tabindex="0">sudo timedatectl set-timezone Asia/Dubai</span><br><span class="ln" tabindex="0">sudo date --set "10:38"</span></code><p>خط اول همگام‌سازی خودکار ساعت را خاموش می‌کند.</p></div></div></div><div class="callout tip"><div><strong>۱۰) کاربری با نام خودتان با شناسه 857، عضو گروه اصلی voice و گروه‌های gr2 و gr3 با شناسه‌های ۱۰۴۵ و ۱۰۴۷ ایجاد کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">sudo groupadd -g 1045 gr2</span><br><span class="ln" tabindex="0">sudo groupadd -g 1047 gr3</span><br><span class="ln" tabindex="0">sudo useradd -m -u 857 -g voice -G gr2,gr3 sina</span></code></div></div></div><div class="callout tip"><div><strong>۱۱) بعد از فعال‌سازی کاربر بالا، توضیح (کامنت) دلخواهی به آن اضافه کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">sudo passwd sina</span><br><span class="ln" tabindex="0">sudo usermod -c "Sina Shojaeian" sina</span></code></div></div></div><div class="callout tip"><div><strong>۱۲) فایل نمرات ۵ دانش‌آموز را بسازید و بر اساس فیلد دوم (نمره) مرتب کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">printf 'Ali 17\nSara 19\nReza 12\nMina 20\nNima 15\n' &gt; grades</span><br><span class="ln" tabindex="0">sort -k2 -n grades</span></code><p>برای ترتیب نزولی -r اضافه کنید.</p></div></div></div><h3>آزمون ۴ — نیمسال اول ۱۴۰۴–۱۴۰۵</h3><div class="callout tip"><div><strong>۱) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">wc</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>منتظر ورودی؛ پس از Ctrl+D تعداد خط، کلمه و بایت.</p></div></div></div><div class="callout tip"><div><strong>۲) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">chmod -r azad</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>مجوز خواندن از فایل azad برداشته می‌شود؛ خروجی ندارد.</p></div></div></div><div class="callout tip"><div><strong>۳) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">grep -c 2 aa</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>تعداد خط‌هایی از فایل aa که «2» دارند.</p></div></div></div><div class="callout tip"><div><strong>۴) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">ls -lasr</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>همهٔ فایل‌ها با جزئیات و بلوک، ترتیب معکوس.</p></div></div></div><div class="callout tip"><div><strong>۵) نتیجهٔ عبارت زیر را بنویسید.</strong><br><code dir="ltr" style="white-space: pre-wrap;"><span class="ln" tabindex="0">stat</span></code><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><p>بدون نام فایل خطای missing operand می‌دهد.</p></div></div></div><div class="callout tip"><div><strong>۶) در فایلی به نام خودتان چهار خط بعد از واژهٔ model در /proc/cpuinfo را بریزید، در Desktop قرار دهید و با تأیید و نمایش مراحل به Downloads کپی کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">grep -A 4 model /proc/cpuinfo &gt; sina</span><br><span class="ln" tabindex="0">mv -v sina ~/Desktop/</span><br><span class="ln" tabindex="0">cp -iv ~/Desktop/sina ~/Downloads/</span></code><p>روی لینوکس ARM (مثل ماشین مجازی مک M5) واژهٔ model معمولاً وجود ندارد و فایل خالی می‌شود. -i فقط وقتی تأیید می‌گیرد که فایل مقصد از قبل باشد.</p></div></div></div><div class="callout tip"><div><strong>۷) فایل‌های ۶ حرفی که با t شروع و به عدد ختم می‌شوند را پاک کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">rm -v t????[0-9]</span></code></div></div></div><div class="callout tip"><div><strong>۸) همهٔ مجوزهای خواندن، نوشتن و اجرا را از کاربر و گروه فایل بگیرید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">chmod -v ug-rwx ~/Downloads/sina</span></code></div></div></div><div class="callout tip"><div><strong>۹) خطوط بین ۵ تا ۱۲ فایل /etc/group را نشان دهید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">head -n 12 /etc/group | tail -n 8</span></code><p>با احتساب خط ۵ و ۱۲.</p></div></div></div><div class="callout tip"><div><strong>۱۰) کاربری با نام خودتان با شناسه 857، عضو گروه اصلی voice و گروه‌های gr2 و gr3 با شناسه‌های ۱۰۴۵ و ۱۰۴۷ ایجاد کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">sudo groupadd -g 1045 gr2</span><br><span class="ln" tabindex="0">sudo groupadd -g 1047 gr3</span><br><span class="ln" tabindex="0">sudo useradd -m -u 857 -g voice -G gr2,gr3 sina</span></code></div></div></div><div class="callout tip"><div><strong>۱۱) بعد از فعال‌سازی کاربر بالا، توضیح (کامنت) دلخواهی به آن اضافه کنید.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">sudo passwd sina</span><br><span class="ln" tabindex="0">sudo usermod -c "Sina Shojaeian" sina</span></code></div></div></div><div class="callout tip"><div><strong>۱۲) دستوری به نام azad بسازید که همهٔ کلمه‌های root در /etc/passwd را با شمارهٔ خط پیدا کند.</strong><br><button class="answer-toggle" onclick="toggleAns(this)">نمایش پاسخ</button><div class="answer-box"><code dir="ltr" style="display: block; white-space: pre-wrap;"><span class="ln" tabindex="0">alias azad='grep -now root /etc/passwd'</span><br><span class="ln" tabindex="0">azad</span></code><p>برای ماندگار شدن، خط alias را در ~/.bashrc بگذارید.</p></div></div></div></section>
+<footer class="own" dir="ltr"><h3>Copyright &amp; Ownership</h3><p><b>Copyright © 2026 Sina Shojaeian. All Rights Reserved.</b></p><p>Document ID: SAJINO-OSLAB-2026-001</p><p>Author: Sina Shojaeian<br>Brand: SAJINO Academy<br>Position: Founder &amp; Academic Director<br>Professional Title: AI Engineer &amp; Technical Instructor</p><p>Official Links:<br>GitHub: <a href="https://github.com/3INA3" target="_blank" rel="noopener">https://github.com/3INA3</a><br>YouTube: <a href="https://youtube.com/@sajino_168" target="_blank" rel="noopener">https://youtube.com/@sajino_168</a><br>Instagram: <a href="https://instagram.com/sajino_168" target="_blank" rel="noopener">https://instagram.com/sajino_168</a></p><p>Areas of Expertise:</p><ul><li>Artificial Intelligence (AI)</li><li>Generative AI</li><li>AI Agents &amp; Intelligent Automation</li><li>Python &amp; Software Development</li><li>Machine Learning</li><li>Git &amp; GitHub</li><li>Educational Technology</li></ul><p>Developed and maintained by Sina Shojaeian | SAJINO Academy.<br>All Rights Reserved unless otherwise specified in the project's license.</p><p dir="rtl"></p></footer>
+</main>
+
+<script>
+  // نوار پیشرفت مطالعه
+  window.addEventListener('scroll', () => {
+    const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+    const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    const scrolled = (winScroll / height) * 100;
+    document.getElementById('progress-bar').style.width = scrolled + '%';
+  });
+
+  // تغییر تم تاریک/روشن
+  function toggleTheme() {
+    const body = document.body;
+    body.dataset.theme = body.dataset.theme === 'dark' ? 'light' : 'dark';
+  }
+
+  // کپی کردن کد ترمینال
+  function copyCode(btn) {
+    const text = btn.closest('.terminal').querySelector('.terminal-body').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.innerText;
+      btn.innerText = 'کپی شد ✓';
+      setTimeout(() => btn.innerText = orig, 1500);
+    });
+  }
+
+  // نمایش پاسخ تمرین
+  function toggleAns(btn) {
+    const box = btn.nextElementSibling;
+    box.classList.toggle('show');
+    btn.innerText = box.classList.contains('show') ? 'مخفی کردن پاسخ' : 'نمایش پاسخ';
+  }
+
+  // جست‌وجو در فصل‌ها
+  function searchChapters() {
+    const q = document.getElementById('globalSearch').value.trim().toLowerCase();
+    document.querySelectorAll('.chapter-card').forEach(card => {
+      card.style.display = !q || card.innerText.toLowerCase().includes(q) ? 'block' : 'none';
+    });
+  }
+
+  // فیلتر مرجع سریع
+  function filterCheatSheet() {
+    const q = document.getElementById('refFilter').value.trim().toLowerCase();
+    document.querySelectorAll('#cheatTable tbody tr').forEach(tr => {
+      tr.style.display = !q || tr.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+
+  // ماشین حساب chmod
+  function calcChmod() {
+    const vals = { u: 0, g: 0, o: 0 };
+    document.querySelectorAll('.cm').forEach(cb => {
+      if (cb.checked) vals[cb.dataset.g] += parseInt(cb.value);
+    });
+    const toSym = n => (n&4?'r':'-') + (n&2?'w':'-') + (n&1?'x':'-');
+    const code = '' + vals.u + vals.g + vals.o;
+    const sym = '-' + toSym(vals.u) + toSym(vals.g) + toSym(vals.o);
+    document.getElementById('chmodOutput').innerText = `chmod -v ${code} passwd   |   ${sym}`;
+  }
+
+  // بررسی آزمون
+  function checkQuiz(input) {
+    const item = input.closest('.quiz-item');
+    const fb = item.querySelector('.quiz-feedback');
+    if (input.value === item.dataset.ans) {
+      fb.innerText = 'پاسخ کاملاً صحیح است!';
+      fb.style.color = '#10b981';
+    } else {
+      fb.innerText = '❌ نادرست است؛ گزینه دیگری را امتحان کنید.';
+      fb.style.color = '#ef4444';
+    }
+  }
+</script>
+<script>
+let cwd=[],fs={Desktop:{},Downloads:{},'notes.txt':0};
+const node=()=>cwd.reduce((n,k)=>n[k],fs),out=document.getElementById('out');
+const why={pwd:'مسیر پوشه‌ای که الان در آن هستی.',ls:'محتویات پوشهٔ جاری را فهرست می‌کند.',cd:'وارد یک پوشه می‌شود؛ cd .. یک مرحله بالا می‌رود.',mkdir:'پوشهٔ جدید می‌سازد.',touch:'فایل خالی می‌سازد.',rm:'فایل را برای همیشه پاک می‌کند؛ برای پوشه -r لازم است.',whoami:'نام کاربر فعلی.',clear:'صفحه را پاک می‌کند.',help:'فهرست دستورهای این تمرین.'};
+function run(v){const [c,...a]=v.trim().split(/\s+/);if(!c)return;const d=node(),x=a.filter(t=>t[0]!='-')[0],has=k=>Object.hasOwn(d,k);let r='';
+if(c=='pwd')r=['/home/student',...cwd].join('/');
+else if(c=='ls')r=Object.keys(d).map(k=>d[k]?k+'/':k).join('  ');
+else if(c=='cd'){if(!x||x=='~')cwd=[];else if(x=='..')cwd.pop();else if(has(x)&&d[x])cwd.push(x);else r='cd: no such directory: '+x}
+else if((c=='mkdir'||c=='touch')&&x){if(!/^[\w.-]+$/.test(x)||x=='.'||x=='..')r=c+': use a simple name';else if(!has(x))d[x]=c=='mkdir'?{}:0;else if(c=='mkdir')r='mkdir: File exists'}
+else if(c=='rm'&&x){if(!has(x))r='rm: no such file';else if(d[x]&&!a.some(t=>/^-.*r/.test(t)))r='rm: is a directory';else delete d[x]}
+else if(c=='whoami')r='student';else if(c=='help')r=Object.keys(why).join('  ');
+else if(c!='clear')r=c+': not available in this practice terminal';
+if(c=='clear')out.textContent='';else out.textContent+='\n$ '+v+(r?'\n'+r:'');
+out.scrollTop=out.scrollHeight;document.getElementById('pr').textContent='~'+cwd.map(k=>'/'+k).join('')+'$';
+document.getElementById('why').textContent=Object.hasOwn(why,c)?why[c]:'این دستور را در جزوه جست‌وجو کن.'}
+['pwd','ls','mkdir uni','cd uni','touch a.txt','cd ..','rm -r uni','clear'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>run(t);document.querySelector('.chips').append(b)});
+const nums=document.querySelector('.nums');for(let i=1;i<=15;i++){const e=document.createElement('span');e.textContent=i;nums.append(e)}
+function pipe(k){[...nums.children].forEach((e,i)=>{e.className=(k==1&&i>9)||(k==2&&(i<5||i>9))?'off':k?'on':''})}
+</script><div id="ex" hidden="" role="dialog" aria-label="توضیح دستور"><button aria-label="بستن">×</button><b>این خط چه می‌کند؟</b><pre></pre><dl></dl></div>
+<script>
+const C={sudo:['اجرای دستور با دسترسی مدیر',{'-s':'یک شل با کاربر root باز می‌کند'}],su:['تعویض کاربر؛ بدون نام، به root می‌رود'],
+pwd:['مسیر کامل پوشهٔ فعلی را چاپ می‌کند'],cd:['پوشهٔ فعلی را عوض می‌کند'],mkdir:['پوشه می‌سازد',{p:'پوشه‌های والدِ ناموجود را هم می‌سازد و برای پوشهٔ موجود خطا نمی‌دهد'}],touch:['فایل خالی می‌سازد؛ اگر فایل باشد فقط زمانش را تازه می‌کند'],
+find:['از مسیر داده‌شده به پایین دنبال فایل‌ها می‌گردد',{'-type':'نوع: f فایل، d پوشه','-name':'نام باید با این الگو جور باشد','-iname':'مثل name بدون حساسیت به حروف','-user':'مالک فایل این کاربر باشد','-group':'گروه فایل این باشد','-size':'اندازه: + بیشتر از، - کمتر از، k کیلوبایت','-exec':'دستور بعدی را روی نتایج اجرا می‌کند','-perm':'شرط روی مجوزها','-empty':'فقط خالی‌ها','-mtime':'زمان آخرین تغییر محتوا (روز)'}],
+rm:['حذف دائمی',{r:'پوشه و همهٔ محتویاتش',f:'بدون پرسیدن',i:'پیش از هر حذف می‌پرسد',v:'گزارش کار را نشان می‌دهد'}],rmdir:['فقط پوشهٔ خالی را حذف می‌کند'],
+cp:['کپی می‌کند؛ آخرین آدرس مقصد است',{r:'پوشه با همهٔ محتویات',a:'حفظ مالک، مجوز و زمان‌ها (خودش -r را هم دارد)',v:'گزارش کار را نشان می‌دهد',i:'قبل از بازنویسی می‌پرسد',f:'اجبار به بازنویسی',n:'فایل موجود را بازنویسی نمی‌کند'}],
+mv:['جابه‌جا می‌کند یا نام را عوض می‌کند',{b:'از فایلی که بازنویسی می‌شود پشتیبان می‌گیرد',i:'قبل از بازنویسی می‌پرسد',n:'بازنویسی نمی‌کند',v:'گزارش کار'}],
+head:['خط‌های ابتدای ورودی را نشان می‌دهد',{'-n':'تعداد خط','-c':'تعداد بایت'}],tail:['خط‌های انتهای ورودی را نشان می‌دهد',{'-n':'تعداد خط','-c':'تعداد بایت'}],
+compgen:['امکانات تکمیل خودکار Bash را فهرست می‌کند',{'-c':'همهٔ نام دستورها'}],grep:['خط‌های دارای الگو را نشان می‌دهد',{n:'با شمارهٔ خط',c:'فقط تعداد خط‌های منطبق',i:'بدون حساسیت به حروف','-A':'چند خط بعد از نتیجه','-B':'چند خط قبل از نتیجه'}],
+ls:['فهرست فایل‌ها',{l:'با جزئیات',a:'شامل فایل‌های مخفی',h:'حجم خوانا',r:'ترتیب معکوس',S:'مرتب بر اساس حجم'}],
+shutdown:['خاموش یا ریستارت کردن سیستم',{'-h':'خاموش کردن؛ بعدش زمان می‌آید','-r':'ریستارت','-c':'لغو خاموشی زمان‌بندی‌شده'}],reboot:['سیستم را دوباره راه‌اندازی می‌کند'],logout:['از نشست خارج می‌شود'],init:['سطح اجرا را عوض می‌کند: 0 خاموش، 6 ریستارت'],
+date:['تاریخ و ساعت',{'--set':'تنظیم زمان (نیاز به root)','+%F':'تاریخ به شکل سال-ماه-روز','+%Y':'فقط سال','+%j':'شمارهٔ روز در سال'}],cal:['تقویم؛ عدد یعنی آن سال'],uptime:['مدت روشن بودن و بار سیستم'],w:['کاربران واردشده و کارشان'],whoami:['نام کاربر فعلی'],uname:['نام سیستم',{a:'همهٔ اطلاعات، از جمله نسخهٔ کرنل'}],
+cat:['محتوای فایل را چاپ می‌کند',{n:'شمارهٔ خط',A:'نمایش نویسه‌های پنهان'}],df:['فضای دیسک‌ها',{h:'حجم خوانا'}],du:['حجم مصرفی پوشه‌ها'],free:['وضعیت RAM و Swap'],
+locate:['جست‌وجوی سریع در فهرست ازپیش‌ساخته',{i:'بدون حساسیت به حروف','-n':'حداکثر تعداد نتیجه'}],wc:['شمارش',{l:'خط',w:'کلمه',c:'بایت',m:'نویسه',L:'طول بلندترین خط'}],cut:['بخشی از هر خط را جدا می‌کند',{d:'جداکننده',f:'شمارهٔ ستون',b:'شمارهٔ بایت'}],
+less:['نمایش صفحه‌به‌صفحه؛ خروج با q'],stat:['مشخصات کامل فایل'],echo:['متن یا مقدار متغیر را چاپ می‌کند',{e:'کدهایی مثل \\n را تفسیر می‌کند'}],type:['نوع دستور را می‌گوید (داخلی، alias یا فایل)'],alias:['برای یک دستور نام کوتاه می‌سازد'],source:['فایل را در همین شل اجرا می‌کند تا تغییرات اعمال شود'],
+which:['مسیر برنامه‌ای که اجرا می‌شود'],whereis:['مسیر برنامه، سورس و راهنما'],man:['راهنمای کامل دستور'],whatis:['توضیح یک‌خطی دستور'],info:['راهنمای مفصل با پیوند'],clear:['صفحه را پاک می‌کند'],reset:['ترمینال را به حالت اولیه برمی‌گرداند'],history:['دستورهای قبلی'],
+chmod:['مجوزها را تغییر می‌دهد',{v:'گزارش تغییر'}],passwd:['رمز کاربر را تنظیم می‌کند',{d:'حذف رمز',l:'قفل رمز',u:'باز کردن قفل'}],
+useradd:['کاربر جدید می‌سازد',{'-u':'شناسهٔ UID','-e':'تاریخ انقضا','-g':'گروه اصلی','-G':'گروه‌های فرعی','-d':'پوشهٔ خانه','-c':'توضیح'}],usermod:['مشخصات کاربر را تغییر می‌دهد',{'-l':'نام جدید','-G':'گروه‌های فرعی را جایگزین می‌کند','-d':'پوشهٔ خانهٔ جدید','-L':'قفل حساب','-U':'باز کردن حساب'}],userdel:['کاربر را حذف می‌کند',{r:'پوشهٔ خانه هم حذف شود'}],
+groupadd:['گروه جدید می‌سازد',{'-g':'شناسهٔ GID'}],groupmod:['گروه را تغییر می‌دهد',{'-g':'GID جدید','-n':'نام جدید'}]};
+const S={'|':'خروجی سمت چپ را ورودی دستور بعدی می‌کند','>':'خروجی را در فایل می‌نویسد و محتوای قبلی پاک می‌شود','>>':'خروجی را به ته فایل اضافه می‌کند','2>':'فقط پیام‌های خطا را در فایل می‌نویسد','&>':'خروجی و خطا هر دو در فایل','{}':'جای هر نتیجهٔ find','+':'پایان exec؛ نتایج یک‌جا داده می‌شوند','..':'پوشهٔ بالاتر','-':'مسیر قبلی','~':'پوشهٔ خانهٔ تو'};
+function explain(line){const rows=[],add=(a,b)=>rows.push([a,b]);let t=line.trim();
+const p=t.match(/^(\w+)@[\w-]+:\S*?([$#])\s*/);if(p){add(p[1]+'@…'+p[2],'اعلان ترمینال، نه بخشی از دستور: کاربر '+p[1]+(p[2]=='#'?' با دسترسی مدیر':' عادی'));t=t.slice(p[0].length)}
+const h=t.search(/(^|\s)#/);let note='';if(h>=0){note=t.slice(h).trim().slice(1);t=t.slice(0,h).trim()}
+if(t.startsWith('[sudo]'))add('[sudo]','سیستم رمز خودت را می‌خواهد؛ هنگام تایپ چیزی دیده نمی‌شود');
+else if(t.startsWith('[username]'))['نام کاربری','x: رمز در /etc/shadow است','شناسهٔ کاربر','شناسهٔ گروه اصلی','توضیح','پوشهٔ خانه','شل پیش‌فرض'].forEach((d,i)=>add('فیلد '+(i+1),d));
+else{let c=null;for(const w of t.match(/"[^"]*"|'[^']*'|\S+/g)||[]){
+if(['|','>','>>','2>','&>'].includes(w)){add(w,S[w]);if(w=='|')c=null}
+else if((!c||c=='sudo')&&Object.hasOwn(C,w)){c=w;add(w,C[w][0])}
+else{const o=(c&&C[c][1])||{};
+if(Object.hasOwn(o,w))add(w,o[w]);
+else if(/^-[A-Za-z]+$/.test(w))[...w.slice(1)].forEach(l=>add('-'+l,o[l]||o['-'+l]||'گزینه؛ با man '+c+' ببین'));
+else if(c=='find'&&w=='rm')add(w,'دستوری که exec اجرا می‌کند: حذف');
+else if(Object.hasOwn(S,w))add(w,S[w]);
+else add(w,/[*?\[^]/.test(w)?'الگو: * هر تعداد نویسه، ? دقیقاً یک نویسه، ^ ابتدای خط':/^[+-]?\d/.test(w)?'مقدار عددی برای دستور یا گزینهٔ قبلی':w.includes('/')?'مسیر فایل یا پوشه':'ورودی دستور (نام فایل، کاربر، گروه یا مقدار)')}}}
+if(note)add('#','توضیحی که اجرا نمی‌شود: '+note);return rows}
+Object.assign(C,{tac:['خط‌ها را از آخر به اول چاپ می‌کند'],rev:['حروف هر خط را برعکس می‌کند'],sort:['خط‌ها را مرتب می‌کند',{'-k2':'بر اساس ستون دوم',n:'مقایسهٔ عددی',r:'نزولی'}],printf:['متن قالب‌دار چاپ می‌کند؛ \\n یعنی خط جدید'],timedatectl:['مدیریت زمان و منطقهٔ زمانی'],'set-ntp':['همگام‌سازی خودکار ساعت (false یعنی خاموش)'],'set-timezone':['تنظیم منطقهٔ زمانی'],azad:['alias ساخته‌شده: کلمهٔ root را می‌جوید'],LS:['غلط تایپی عمدی؛ خطا تولید می‌کند']});
+Object.assign(C.grep[1],{o:'فقط خود بخش منطبق',w:'فقط کلمهٔ کامل','-C':'چند خط قبل و بعد'});Object.assign(C.ls[1],{t:'مرتب بر اساس زمان',s:'حجم به بلوک'});C.history[1]={c:'پاک کردن تاریخچه'};C.locate[1].c='فقط تعداد';C.useradd[1]['-m']='ساخت پوشهٔ خانه';C.groupadd[1]['-f']='اگر گروه باشد خطا نده';C.chmod[1].r='برداشتن مجوز خواندن';
+const ex=document.getElementById('ex');
+function show(el){document.querySelector('.sel')?.classList.remove('sel');el.classList.add('sel');const t=el.textContent.trim();ex.querySelector('pre').textContent=t;const dl=ex.querySelector('dl');dl.textContent='';
+for(const[a,b]of explain(t)){const d=document.createElement('div'),x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=b;d.append(x,y);dl.append(d)}ex.hidden=false;ex.scrollTop=0}
+document.querySelectorAll('.terminal-body,.answer-box code,#exam strong~code').forEach(b=>{b.innerHTML=b.innerHTML.split(/<br\s*\/?>|\n/).filter(l=>l.trim()).map(l=>'<span class="ln">'+l+'</span>').join('<br>');b.style.whiteSpace='pre-wrap'});
+document.querySelectorAll('.ln,td code').forEach(e=>{e.tabIndex=0;e.onclick=()=>show(e);e.onkeydown=k=>{if(k.key=='Enter')show(e)}});
+ex.querySelector('button').onclick=()=>ex.hidden=true;addEventListener('keydown',e=>{if(e.key=='Escape')ex.hidden=true});
+const cards=[...document.querySelectorAll('.chapter-card')];
+cards.forEach((c,i)=>{const h=c.querySelector('.chapter-header');if(!h)return;if(i)c.classList.add('shut');h.tabIndex=0;h.onclick=()=>c.classList.toggle('shut');h.onkeydown=k=>{if(k.key=='Enter')h.click()}});
+document.querySelectorAll('.nav-list a').forEach(a=>a.addEventListener('click',()=>{document.querySelector(a.getAttribute('href'))?.classList.remove('shut');document.querySelector('.sidebar').classList.remove('open')}));
+document.getElementById('globalSearch').addEventListener('input',e=>{if(e.target.value)cards.forEach(c=>c.classList.remove('shut'))});
+</script>
+
+</body></html>
